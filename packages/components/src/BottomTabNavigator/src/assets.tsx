@@ -1,0 +1,10 @@
+export const homeActive = require("../assets/homeActive.png");
+export const homeUnactive = require("../assets/homeUnactive.png");
+export const searchActive = require("../assets/searchActive.png");
+export const searchUnactive = require("../assets/searchUnactive.png");
+export const addJobActive = require("../assets/addJobActive.png");
+export const addJobDeactive = require("../assets/addJobDeactive.png");
+export const documentActive = require("../assets/documentActive.png");
+export const documentUnactive = require("../assets/documentUnactive.png");
+export const profileActive = require("../assets/profileActive.png");
+export const profileUnactive = require("../assets/profileUnactive.png");

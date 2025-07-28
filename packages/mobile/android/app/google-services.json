@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "712321519249",
+    "project_id": "isail-marine",
+    "storage_bucket": "isail-marine.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:712321519249:android:98e54cec4c9f08401eb930",
+        "android_client_info": {
+          "package_name": "com.JobPortalTanuj"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBG-oCsusDwTw7qMck8Uu3u5HtMcEeU3p0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

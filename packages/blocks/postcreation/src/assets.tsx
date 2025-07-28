@@ -1,0 +1,9 @@
+export const edit = require("../assets/edit.png");
+export const BackButton_img = require("../assets/buttonbackwhite.png");
+export const Centerlogo_img = require("../assets/centerlogo.png");
+export const Safearea_img = require("../assets/imagehead.png");
+export const Backgroung_img = require("../assets/image_bg.png");
+export const CALENDER_IMG = require("../assets/calendar.png");
+export const image_vector = require("../assets/VectorDown.png");
+export const postAddSuccess = require("../assets/postAddSuccess.png");
+export const UPLODE_IMG = require("../assets/uplode.png");

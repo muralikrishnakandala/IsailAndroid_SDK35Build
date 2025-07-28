@@ -1,0 +1,65 @@
+{
+  "id": "ocropticalcharacterrecognition",
+  "version": "0.0.2",
+  "status": "preAlpha",
+  "path": "./packages/blocks/ocropticalcharacterrecognition",
+  "assembler-adapters": [],
+  "mobile": {
+    "merge-engine-navigation": {},
+    "assembler-exports": [
+      "Ocropticalcharacterrecognition"
+    ],
+    "assembler-dependencies": [],
+    "catalog-dependencies": [
+      "core",
+      "utilities"
+    ],
+    "assembler-devDependencies": [],
+    "merge-engine-screens": {
+      "Ocropticalcharacterrecognition": {
+        "file": "Ocropticalcharacterrecognition.tsx",
+        "extends": "OcropticalcharacterrecognitionController",
+        "ui-elements": [],
+        "imports": [
+          {
+            "value": "OcropticalcharacterrecognitionController",
+            "path": "./OcropticalcharacterrecognitionController"
+          },
+          {
+            "value": "{Props}",
+            "path": "./OcropticalcharacterrecognitionController"
+          }
+        ]
+      }
+    }
+  },
+  "web": {
+    "merge-engine-navigation": {},
+    "assembler-exports": [
+      "Ocropticalcharacterrecognition"
+    ],
+    "assembler-dependencies": [],
+    "catalog-dependencies": [
+      "core",
+      "utilities"
+    ],
+    "assembler-devDependencies": [],
+    "merge-engine-screens": {
+      "Ocropticalcharacterrecognition": {
+        "file": "Ocropticalcharacterrecognition.web.tsx",
+        "extends": "OcropticalcharacterrecognitionController",
+        "ui-elements": [],
+        "imports": [
+          {
+            "value": "OcropticalcharacterrecognitionController",
+            "path": "./OcropticalcharacterrecognitionController"
+          },
+          {
+            "value": "{Props}",
+            "path": "./OcropticalcharacterrecognitionController"
+          }
+        ]
+      }
+    }
+  }
+}

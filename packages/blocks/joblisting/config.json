@@ -1,0 +1,65 @@
+{
+  "id": "joblisting",
+  "version": "0.0.2",
+  "status": "preAlpha",
+  "path": "./packages/blocks/joblisting",
+  "assembler-adapters": [],
+  "mobile": {
+    "merge-engine-navigation": {},
+    "assembler-exports": [
+      "Joblisting"
+    ],
+    "assembler-dependencies": [],
+    "catalog-dependencies": [
+      "core",
+      "utilities"
+    ],
+    "assembler-devDependencies": [],
+    "merge-engine-screens": {
+      "Joblisting": {
+        "file": "Joblisting.tsx",
+        "extends": "JoblistingController",
+        "ui-elements": [],
+        "imports": [
+          {
+            "value": "JoblistingController",
+            "path": "./JoblistingController"
+          },
+          {
+            "value": "{Props}",
+            "path": "./JoblistingController"
+          }
+        ]
+      }
+    }
+  },
+  "web": {
+    "merge-engine-navigation": {},
+    "assembler-exports": [
+      "Joblisting"
+    ],
+    "assembler-dependencies": [],
+    "catalog-dependencies": [
+      "core",
+      "utilities"
+    ],
+    "assembler-devDependencies": [],
+    "merge-engine-screens": {
+      "Joblisting": {
+        "file": "Joblisting.web.tsx",
+        "extends": "JoblistingController",
+        "ui-elements": [],
+        "imports": [
+          {
+            "value": "JoblistingController",
+            "path": "./JoblistingController"
+          },
+          {
+            "value": "{Props}",
+            "path": "./JoblistingController"
+          }
+        ]
+      }
+    }
+  }
+}

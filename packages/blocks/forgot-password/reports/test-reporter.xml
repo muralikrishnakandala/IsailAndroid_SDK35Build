@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testExecutions version="1">
+    <file path="/data/home/ubuntu/Desktop/jobportaltanuj-332772-react-native/src/packages/blocks/forgot-password/__tests__/step-definitions/jobseeker-reset-password-scenario.steps.tsx">
+        <testCase name="JobseekersResetPassword Register Jobseekers Reset Password" duration="467">
+            <failure message="Error: expect([38;2;0;95;95m[48;2;215;255;255mreceived).toMatchSnapshot()"><![CDATA[Error: expect([38;2;0;95;95m[48;2;215;255;255mreceived).toMatchSnapshot()
+
+Snapshot name: `JobseekersResetPassword Register Jobseekers Reset Password 1`
+
+[38;2;128;0;128m[48;2;255;215;255m- Snapshot  - 13
+[38;2;0;95;95m[48;2;215;255;255m+ Received  + 23
+
+@@ -1,13 +1,27 @@
+[38;2;128;0;128m[48;2;255;215;255m- <View
+[38;2;0;95;95m[48;2;215;255;255m+ <ForwardRef(SafeAreaView)
+    style={
+      Object {
+        "flex": 1,
+      }
+    }
+  >
+[38;2;128;0;128m[48;2;255;215;255m-   <View>
+[38;2;0;95;95m[48;2;215;255;255m+   <KeyboardAvoidingView
+[38;2;0;95;95m[48;2;215;255;255m+     enabled={true}
+[38;2;0;95;95m[48;2;215;255;255m+     keyboardVerticalOffset={40}
+[38;2;0;95;95m[48;2;215;255;255m+   >
+[38;2;0;95;95m[48;2;215;255;255m+     <ScrollView
+[38;2;0;95;95m[48;2;215;255;255m+       bounces={false}
+[38;2;0;95;95m[48;2;215;255;255m+       showsVerticalScrollIndicator={false}
+[38;2;0;95;95m[48;2;215;255;255m+     >
+[38;2;0;95;95m[48;2;215;255;255m+       <View
+[38;2;0;95;95m[48;2;215;255;255m+         style={
+[38;2;0;95;95m[48;2;215;255;255m+           Object {
+[38;2;0;95;95m[48;2;215;255;255m+             "marginBottom": 72.46376811594203,
+[38;2;0;95;95m[48;2;215;255;255m+           }
+[38;2;0;95;95m[48;2;215;255;255m+         }
+[38;2;0;95;95m[48;2;215;255;255m+       >
+          <View
+            style={
+              Object {
+                "alignItems": "center",
+                "flexDirection": "row",
+@@ -16,12 +30,11 @@
+                "marginTop": 36.231884057971016,
+                "width": 380.4347826086957,
+              }
+            }
+          >
+[38;2;128;0;128m[48;2;255;215;255m-       <TouchableOpacity
+[38;2;128;0;128m[48;2;255;215;255m-         activeOpacity={0.2}
+[38;2;0;95;95m[48;2;215;255;255m+           <ForwardRef
+              onPress={[Function]}
+              testID="goBackID"
+            >
+              <Image
+                source={
+@@ -36,11 +49,11 @@
+                    "tintColor": "#193441",
+                    "width": 43.47826086956522,
+                  }
+                }
+              />
+[38;2;128;0;128m[48;2;255;215;255m-       </TouchableOpacity>
+[38;2;0;95;95m[48;2;215;255;255m+           </ForwardRef>
+            <Image
+              source={
+                Object {
+                  "testUri": "../../../packages/blocks/forgot-password/assets/centerlogo.png",
+                }
+@@ -53,13 +66,10 @@
+                }
+              }
+            />
+          </View>
+        </View>
+[38;2;128;0;128m[48;2;255;215;255m-   <ScrollViewMock
+[38;2;128;0;128m[48;2;255;215;255m-     showsVerticalScrollIndicator={false}
+[38;2;128;0;128m[48;2;255;215;255m-   >
+        <View>
+          <ImageBackground
+            source={
+              Object {
+                "testUri": "../../../packages/blocks/forgot-password/assets/resetpass.png",
+@@ -147,12 +157,11 @@
+              />
+            </View>
+          </View>
+        </View>
+        <View>
+[38;2;128;0;128m[48;2;255;215;255m-       <TouchableOpacity
+[38;2;128;0;128m[48;2;255;215;255m-         activeOpacity={0.2}
+[38;2;0;95;95m[48;2;215;255;255m+         <ForwardRef
+            onPress={[Function]}
+            style={
+              Object {
+                "alignItems": "center",
+                "alignSelf": "center",
+@@ -176,9 +185,10 @@
+                }
+              }
+            >
+              Verify
+            </Text>
+[38;2;128;0;128m[48;2;255;215;255m-       </TouchableOpacity>
+[38;2;128;0;128m[48;2;255;215;255m-     </View>
+[38;2;128;0;128m[48;2;255;215;255m-   </ScrollViewMock>
+[38;2;0;95;95m[48;2;215;255;255m+         </ForwardRef>
+        </View>
+[38;2;0;95;95m[48;2;215;255;255m+     </ScrollView>
+[38;2;0;95;95m[48;2;215;255;255m+   </KeyboardAvoidingView>
+[38;2;0;95;95m[48;2;215;255;255m+ </ForwardRef(SafeAreaView)>
+    at Object.stepFunction (/data/home/ubuntu/Desktop/jobportaltanuj-332772-react-native/src/packages/blocks/forgot-password/__tests__/step-definitions/jobseeker-reset-password-scenario.steps.tsx:69:35)
+    at /data/home/ubuntu/Desktop/jobportaltanuj-332772-react-native/src/packages/blocks/forgot-password/node_modules/jest-cucumber/src/feature-definition-creation.ts:132:65
+    at tryCallOne (/data/home/ubuntu/Desktop/jobportaltanuj-332772-react-native/src/node_modules/react-native/node_modules/promise/lib/core.js:37:12)
+    at /data/home/ubuntu/Desktop/jobportaltanuj-332772-react-native/src/node_modules/react-native/node_modules/promise/lib/core.js:123:15
+    at flush (/data/home/ubuntu/Desktop/jobportaltanuj-332772-react-native/src/node_modules/asap/raw.js:50:29)
+    at processTicksAndRejections (node:internal/process/task_queues:78:11)]]></failure>
+        </testCase>
+        <testCase name="JobseekersResetPassword User click on email input" duration="136"/>
+        <testCase name="JobseekersResetPassword User click on the Verify button" duration="187"/>
+    </file>
+</testExecutions>

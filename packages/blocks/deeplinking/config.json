@@ -1,0 +1,65 @@
+{
+  "id": "deeplinking",
+  "version": "0.0.2",
+  "status": "preAlpha",
+  "path": "./packages/blocks/deeplinking",
+  "assembler-adapters": [],
+  "mobile": {
+    "merge-engine-navigation": {},
+    "assembler-exports": [
+      "Deeplinking"
+    ],
+    "assembler-dependencies": [],
+    "catalog-dependencies": [
+      "core",
+      "utilities"
+    ],
+    "assembler-devDependencies": [],
+    "merge-engine-screens": {
+      "Deeplinking": {
+        "file": "Deeplinking.tsx",
+        "extends": "DeeplinkingController",
+        "ui-elements": [],
+        "imports": [
+          {
+            "value": "DeeplinkingController",
+            "path": "./DeeplinkingController"
+          },
+          {
+            "value": "{Props}",
+            "path": "./DeeplinkingController"
+          }
+        ]
+      }
+    }
+  },
+  "web": {
+    "merge-engine-navigation": {},
+    "assembler-exports": [
+      "Deeplinking"
+    ],
+    "assembler-dependencies": [],
+    "catalog-dependencies": [
+      "core",
+      "utilities"
+    ],
+    "assembler-devDependencies": [],
+    "merge-engine-screens": {
+      "Deeplinking": {
+        "file": "Deeplinking.web.tsx",
+        "extends": "DeeplinkingController",
+        "ui-elements": [],
+        "imports": [
+          {
+            "value": "DeeplinkingController",
+            "path": "./DeeplinkingController"
+          },
+          {
+            "value": "{Props}",
+            "path": "./DeeplinkingController"
+          }
+        ]
+      }
+    }
+  }
+}

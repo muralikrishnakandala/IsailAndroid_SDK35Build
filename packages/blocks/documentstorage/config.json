@@ -1,0 +1,65 @@
+{
+  "id": "documentstorage",
+  "version": "0.0.2",
+  "status": "preAlpha",
+  "path": "./packages/blocks/documentstorage",
+  "assembler-adapters": [],
+  "mobile": {
+    "merge-engine-navigation": {},
+    "assembler-exports": [
+      "Documentstorage"
+    ],
+    "assembler-dependencies": [],
+    "catalog-dependencies": [
+      "core",
+      "utilities"
+    ],
+    "assembler-devDependencies": [],
+    "merge-engine-screens": {
+      "Documentstorage": {
+        "file": "Documentstorage.tsx",
+        "extends": "DocumentstorageController",
+        "ui-elements": [],
+        "imports": [
+          {
+            "value": "DocumentstorageController",
+            "path": "./DocumentstorageController"
+          },
+          {
+            "value": "{Props}",
+            "path": "./DocumentstorageController"
+          }
+        ]
+      }
+    }
+  },
+  "web": {
+    "merge-engine-navigation": {},
+    "assembler-exports": [
+      "Documentstorage"
+    ],
+    "assembler-dependencies": [],
+    "catalog-dependencies": [
+      "core",
+      "utilities"
+    ],
+    "assembler-devDependencies": [],
+    "merge-engine-screens": {
+      "Documentstorage": {
+        "file": "Documentstorage.web.tsx",
+        "extends": "DocumentstorageController",
+        "ui-elements": [],
+        "imports": [
+          {
+            "value": "DocumentstorageController",
+            "path": "./DocumentstorageController"
+          },
+          {
+            "value": "{Props}",
+            "path": "./DocumentstorageController"
+          }
+        ]
+      }
+    }
+  }
+}

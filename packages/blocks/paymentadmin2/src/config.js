@@ -1,0 +1,21 @@
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+
+// Customizable Area Start
+exports.validationApiContentType = "application/json";
+exports.validationApiMethodType = "GET";
+exports.exampleAPiEndPoint = "EXAMPLE_URL";
+exports.exampleAPiMethod = "POST";
+exports.exampleApiContentType = "application/json";
+exports.textInputPlaceHolder = "Enter Text";
+exports.labelTitleText = "paymentadmin2";
+exports.labelBodyText = "paymentadmin2 Body";
+exports.btnExampleTitle = "CLICK ME";
+
+exports.orderSummary = "Order Summary";
+exports.planText = "Plan";
+exports.subTotalText = "Sub Total";
+exports.priceText = "Price";
+exports.PromoCode="Promo Code Discount"
+// Customizable Area End
