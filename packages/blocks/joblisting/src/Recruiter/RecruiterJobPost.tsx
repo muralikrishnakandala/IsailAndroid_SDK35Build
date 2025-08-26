@@ -14,7 +14,7 @@ export default class RecruiterJobPost extends RecruiterJobPostController {
     /* istanbul ignore next */
     renderHeadJobPost = () => {
         return (
-            <SafeAreaView style={styles.safeareaview}>
+            <View style={styles.safeareaview}>
                 <ImageBackground source={IMG_CONST.image_head} style={styles.safeimage}>
                     <View style={styles.safeView}>
                         <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -45,7 +45,7 @@ export default class RecruiterJobPost extends RecruiterJobPostController {
                     : <Image source={IMG_CONST.image_jobicon} style={styles.jobImage6} />
 
                 }
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -214,6 +214,7 @@ const styles = StyleSheet.create({
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
         justifyContent: 'center',
+        paddingTop:Scale(20)
     },
     hearderTitle: { fontSize: Scale(24), fontWeight: '700', color: '#FCFFF5' },
     jobImage6: {
@@ -222,6 +223,7 @@ const styles = StyleSheet.create({
         height: Scale(72),
         width: Scale(80.5),
         marginTop: Platform.OS === "ios" ? height / 5.9 : Scale(105),
+        top: Scale(-30),
     },
     backarrow: {
         height: Scale(24),

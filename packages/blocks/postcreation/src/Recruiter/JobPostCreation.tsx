@@ -36,7 +36,7 @@ export default class JobPostCreation extends JobPostCreationController {
     console.log("jobtype", this.state.jobtype);
 
     return (
-      <SafeAreaView>
+      <View>
         <ImageBackground
           source={IMG_CONST.Safearea_img}
           style={styles.headerImgSyle5}
@@ -58,7 +58,7 @@ export default class JobPostCreation extends JobPostCreationController {
             <View></View>
           </View>
         </ImageBackground>
-      </SafeAreaView>
+      </View>
     );
   };
 
@@ -512,7 +512,7 @@ export default class JobPostCreation extends JobPostCreationController {
         style={styles.container5}
       >
         {this.renderHeadEditRecJobCreation()}
-        <ScrollView showsVerticalScrollIndicator={false}>
+        <ScrollView showsVerticalScrollIndicator={false} style = {{marginBottom:Scale(20), flex:1}}>
           {this.renderEditCvFormRecJobCreation()}
           {this.popUpModelRecJobCreation()}
           {this.renderContinueRecJobCreation()}
@@ -557,12 +557,13 @@ const styles = StyleSheet.create({
     width: "80%",
   },
   headerImgSyle5: {
-    height: Scale(122),
+    height: Scale(160),
     width: "100%",
     borderBottomLeftRadius: Scale(20),
     borderBottomRightRadius: Scale(20),
     justifyContent: "center",
     marginBottom: Scale(-30),
+    paddingTop: Scale(60),paddingBottom: Scale(40),
   },
   editCvHeaderView: {
     flexDirection: "row",

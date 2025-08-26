@@ -158,7 +158,7 @@ export default class RecruiterEditProfile extends RecruiterEditProfileController
         // Merge Engine - render - Start
         return (
             <>
-                <SafeAreaView style={styles.SafeAreaView0}>
+                <View style={styles.SafeAreaView0}>
                     <ImageBackground source={IMG_CONST.backgroundImg} resizeMode="cover" style={styles.backgroundCss0}>
                         <ScrollView>
                             {this.renderHeaderRecEditProfile()}
@@ -166,7 +166,7 @@ export default class RecruiterEditProfile extends RecruiterEditProfileController
                             {this.saveButton()}
                         </ScrollView>
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -176,7 +176,7 @@ export default class RecruiterEditProfile extends RecruiterEditProfileController
 // Customizable Area Start
 const styles = StyleSheet.create({
     SafeAreaView0: { flex: 1 },
-    backgroundHeaderCss: { height: Scale(164), width: '100%' },
+    backgroundHeaderCss: { height: Scale(180), width: '100%', paddingTop:Scale(20) },
     backgroundCss0: { flex: 1 },
     renderHeaderMain: { justifyContent: 'center' },
     input: {
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     },
     formMain0: { marginTop: Scale(17) },
     formMainOfCountriesList: { marginTop: Scale(17), borderBottomColor: 'grey', borderBottomWidth: 1 },
-    profilePicImage: { height: 100, width: 100, alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(80) },
+    profilePicImage: { height: 100, width: 100, alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(100) },
     iSailImage: { height: Scale(32), width: Scale(70), alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(45) },
     contactInfo: {
         fontSize: Scale(36),

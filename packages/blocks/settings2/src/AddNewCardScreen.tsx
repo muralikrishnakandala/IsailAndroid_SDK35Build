@@ -10,7 +10,7 @@ export default class AddNewCardScreen extends AddNewCardScreenController {
     // Customizable Area Start
     renderHead = () => {
         return (
-            <SafeAreaView style={styles.safeAreaView}>
+            <View style={styles.safeAreaView}>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.safeImg} >
                     <View style={styles.safView}>
                         <TouchableOpacity testID='btnGoBack'
@@ -20,7 +20,7 @@ export default class AddNewCardScreen extends AddNewCardScreenController {
                         <Text style={styles.headerTxt}>Card Details</Text>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
     renderCards = () => {
@@ -193,11 +193,13 @@ const styles = StyleSheet.create({
         marginLeft: Scale(102)
     },
     safeImg: {
-        height: Scale(122),
+        height: Scale(160),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
-        justifyContent: 'center'
+        justifyContent: 'center',
+        paddingTop:Scale(30),
+        paddingBottom:Scale(20)
     },
     safView: {
         flexDirection: 'row',

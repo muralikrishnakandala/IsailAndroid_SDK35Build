@@ -175,7 +175,7 @@ export default class AppliedJobController extends BlockComponent<
     }
     /* istanbul ignore next */
     AppliedJobSuccesscallBack = async (responce: any) => {
-        console.log(responce, "responce??")
+        console.log(JSON.stringify(responce), "responce??")
         if (!responce?.message) {
             const VerticalDataArray = responce.data;
             if (this.state.search) {

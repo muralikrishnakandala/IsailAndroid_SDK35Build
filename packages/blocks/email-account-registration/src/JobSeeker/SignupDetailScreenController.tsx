@@ -685,8 +685,8 @@ export default class SignupDetailScreenController extends BlockComponent<
       Alert.alert("Please enter last name")
       return;
     }
-    if (this.state.phone === "") {
-      Alert.alert("Please enter valid phone number with country code")
+    if (!/^\+\d{1,3}\d{7,14}$/.test(this.state.phone)) {
+      Alert.alert("Please enter a valid phone number with country code, e.g. +XXXXXXXXXXXX")
       return;
     }
     else {

@@ -164,6 +164,11 @@ export default class JobRecruiterListingScreen extends JobRecruiterListingScreen
             }}
           >
             <TouchableOpacity
+             onPress={() => {
+              this.props.navigation.navigate("JobPostCreation", {
+                jobtype: this.state.jobType,
+              });
+            }}
               activeOpacity={0.6}
               style={{
                 marginLeft: Scale(20),
@@ -738,10 +743,10 @@ const styles = StyleSheet.create({
   },
 
   headerText: {
-    width: "80%",
+    width: "82%",
     color: "#1D292F",
     fontWeight: "700",
-    fontSize: Scale(30),
+    fontSize: Scale(29),
   },
 });
 // Customizable Area End

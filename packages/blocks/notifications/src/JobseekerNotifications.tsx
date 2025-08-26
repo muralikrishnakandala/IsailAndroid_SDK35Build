@@ -14,7 +14,7 @@ export default class JobseekerNotification extends JobseekerNotificationControll
 
     jobseekerNotificationHead = () => {
         return (
-            <SafeAreaView style={styles.JobseekerNotificationsafeareaview}>
+            <View style={styles.JobseekerNotificationsafeareaview}>
                 <ImageBackground source={IMG_CONST.image_head} style={styles.JobseekerNotificationsafeimage} >
                     <View style={styles.safeViewJobseekerNotification}>
                         <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -24,7 +24,7 @@ export default class JobseekerNotification extends JobseekerNotificationControll
                         <TouchableOpacity></TouchableOpacity>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -113,6 +113,7 @@ const styles = StyleSheet.create({
         borderBottomRightRadius: Scale(20),
         justifyContent: 'center',
         alignSelf: 'flex-end',
+        paddingTop: Scale(30),
     },
     safeViewJobseekerNotification: {
         flexDirection: 'row',

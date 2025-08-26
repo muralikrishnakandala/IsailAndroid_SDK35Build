@@ -71,10 +71,11 @@ const renderBottomTabIcons = (iconIndex: any, isFocused: any, onPress: any) => {
         <Image
           source={isFocused ? IMG_CONST.homeActive : IMG_CONST.homeUnactive}
           style={{
-            marginTop: isFocused ? verticalScale(23) : verticalScale(20),
-            width: isFocused ? scale(24) : scale(23),
-            height: isFocused ? scale(28) : scale(23),
+            marginTop: isFocused ? verticalScale(5) : verticalScale(12),
+            width: isFocused ? scale(42) : scale(24),  
+            height: isFocused ? scale(42) : scale(24),
             tintColor: isFocused ? "#2ABDBD" : "grey",
+            resizeMode: 'contain',
           }}
         />
       );
@@ -83,43 +84,42 @@ const renderBottomTabIcons = (iconIndex: any, isFocused: any, onPress: any) => {
         <Image
           source={isFocused ? IMG_CONST.addJobActive : IMG_CONST.addJobDeactive}
           style={{
-            marginTop: isFocused ? verticalScale(20) : verticalScale(18),
-            width: isFocused ? scale(24) : scale(22),
-            height: isFocused ? scale(28) : scale(23),
+            marginTop: isFocused ? verticalScale(5) : verticalScale(12),
+            width: isFocused ? scale(42) : scale(24),  
+            height: isFocused ? scale(42) : scale(24),
             tintColor: isFocused ? "#2ABDBD" : "black",
+            resizeMode: 'contain',
           }}
         />
       );
     case 2:
       return (
         <Image
-          source={
-            isFocused ? IMG_CONST.documentActive : IMG_CONST.documentUnactive
-          }
+          source={isFocused ? IMG_CONST.documentActive : IMG_CONST.documentUnactive}
           style={{
-            marginTop: isFocused ? verticalScale(20) : verticalScale(16),
-            width: isFocused ? scale(23) : scale(23),
-            height: isFocused ? scale(27) : scale(23),
+            marginTop: isFocused ? verticalScale(5) : verticalScale(12),
+            width: isFocused ? scale(42) : scale(24),
+            height: isFocused ? scale(42) : scale(24),
             tintColor: isFocused ? "#2ABDBD" : "grey",
+            resizeMode: 'contain',
           }}
         />
       );
     case 3:
       return (
         <Image
-          source={
-            isFocused ? IMG_CONST.profileActive : IMG_CONST.profileUnactive
-          }
+          source={isFocused ? IMG_CONST.profileActive : IMG_CONST.profileUnactive}
           style={{
-            marginTop: isFocused ? verticalScale(20) : verticalScale(16),
-            width: isFocused ? scale(24) : scale(23),
-            height: isFocused ? scale(30) : scale(23),
+            marginTop: isFocused ? verticalScale(5) : verticalScale(12),
+            width: isFocused ? scale(42) : scale(24),
+            height: isFocused ? scale(42) : scale(24),
             tintColor: isFocused ? "#2ABDBD" : "grey",
+            resizeMode: 'contain',
           }}
         />
       );
     default:
-      break;
+      return null;
   }
 };
 

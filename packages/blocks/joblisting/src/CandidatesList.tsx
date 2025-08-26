@@ -142,6 +142,7 @@ const styles = StyleSheet.create({
         borderBottomRightRadius: Scale(20),
         justifyContent: 'center',
         alignSelf: 'flex-end',
+        paddingTop: Scale(30),
     },
     headerContainer: {
         flexDirection: 'row',

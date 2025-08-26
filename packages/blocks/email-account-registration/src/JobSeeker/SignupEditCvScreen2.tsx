@@ -12,7 +12,7 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController2 {
     // Customizable Area Start
     renderHeader = () => {
         return (
-            <SafeAreaView>
+            <View>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.headImg} >
                     <View style={styles.headView}>
                         <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -21,7 +21,7 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController2 {
                         <Image source={IMG_CONST.Centerlogo_img} style={styles.headLogoImg} />
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -92,7 +92,7 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController2 {
                         this.saveFieldStorage('us_visa', text)
                         this.setState({ us_visa: text })
                     }}
-                    style={styles.txtInput}
+                    style={[styles.txtInput,{marginTop:Scale(8)}]}
                 />
                 {this.state.seamanBookNumbers.map((seamanBook: any, index: any) => {
                     if (!this.state.deletedIndexes.includes(index)) {
@@ -133,7 +133,7 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController2 {
                                 valueField="code"
                                 placeholder="Select item"
                                 searchPlaceholder="Search..."
-                                value={seamanBook.place_of_issue}
+                                value={seamanBook.place_of_issue_code}
                                 onChange={(item) => {
                                     this.updateSeamanBookNumber(index, 'place_of_issue', item.name)
                                 }}
@@ -248,11 +248,13 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFCF7'
     },
     headImg: {
-        height: Scale(122),
+        height: Scale(160),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
-        justifyContent: 'center'
+        justifyContent: 'center',
+        paddingTop: Scale(30),
+        paddingBottom: Scale(20)
     },
     headView: {
         flexDirection: 'row',
@@ -373,10 +375,12 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         borderBottomColor: '#193441',
         borderBottomWidth: Scale(1),
-        position: 'relative'
+        position: 'relative',
+        paddingHorizontal:Scale(4)
     },
     placeholderStyleEditCV2: {
         fontSize: Scale(14.5),
+        color: "#7B898D",
     },
     selectedTextStyleEditCV2: {
         fontSize: Scale(14),

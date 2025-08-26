@@ -12,13 +12,13 @@ export default class SignupRecruiterScreen extends SignupRecruiterScreenControll
     // Customizable Area Start
     renderHead = () => {
         return (
-            <SafeAreaView style={styles.safeareaView}>
+            <View style={styles.safeareaView}>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.safeImag} >
                     <View style={styles.safViews}>
                         <Image source={IMG_CONST.Centerlogo_img} style={styles.centerLogoImag} />
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -171,13 +171,15 @@ const styles = StyleSheet.create({
         height: Platform.OS === "ios"?height/6:Scale(92)
     },
     safeImag: {
-        height: Scale(122),
+        height: Scale(160),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
         justifyContent: 'center',
         alignItems: "center",
-        resizeMode: 'contain'
+        resizeMode: 'contain',
+        paddingTop: Scale(40),
+        paddingBottom: Scale(20) 
     },
     safViews: {
         flexDirection: 'row',

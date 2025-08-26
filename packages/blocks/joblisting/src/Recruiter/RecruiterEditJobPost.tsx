@@ -36,7 +36,7 @@ export default class RecruiterEditJobPost extends RecruiterEditJobPostController
     };
     renderHeadEditCv7 = () => {
         return (
-            <SafeAreaView>
+            <View>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.headerImgSyle} >
                     <View style={styles.editCvHeaderView}>
                         <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -48,7 +48,7 @@ export default class RecruiterEditJobPost extends RecruiterEditJobPostController
                         <TouchableOpacity></TouchableOpacity>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -424,7 +424,7 @@ const styles = StyleSheet.create({
         width: "80%"
     },
     headerImgSyle: {
-        height: Scale(122),
+        height: Scale(170),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),

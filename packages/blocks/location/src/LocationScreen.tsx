@@ -9,6 +9,7 @@ import {
     ImageBackground,
     Text,
     FlatList,
+    ActivityIndicator
 } from "react-native";
 import * as IMG_CONST from "./assets";
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -88,7 +89,7 @@ export default class LocationScreen extends LocationScreenController {
                         }
                     ]}
                     inputContainerStyle={{ alignSelf: 'center', backgroundColor: '#FFFFFF', borderRadius: Scale(10), height: Scale(39), }}
-                    onChangeText={(text: string) => this.LocationApiCall(text)}
+                    onChangeText={(text: string) => this.searchLocation(text)}
                    
                 />
             </View>
@@ -100,10 +101,16 @@ export default class LocationScreen extends LocationScreenController {
         // Merge Engine - render - Start
         return (
             <>
-                <SafeAreaView style={styles.LocationContainer}>
+                <View style={styles.LocationContainer}>
                     <ImageBackground source={IMG_CONST.backgroundImg} resizeMode="cover" style={styles.backgroundLocation}>
                         {this.headerOfLocation()}
                         {this.SearchBox()}
+                        {
+                            this.state.listLocation.length <= 0 ?
+                            <View style = {{flex:1, justifyContent:"center", alignItems:"center"}}>
+                                <ActivityIndicator  size={"large"} color='#2A4E57' />
+                            </View>
+                            :
                         <FlatList
                             testID="locationFlastList"
                             data={this.state.listLocation}
@@ -112,8 +119,10 @@ export default class LocationScreen extends LocationScreenController {
                             style={{ flex: 1, paddingTop: 15 }}
                             contentContainerStyle={{ paddingBottom: 70 }}
                         />
+                        }
+
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -127,9 +136,10 @@ const styles = StyleSheet.create({
     HeaderOfLocationMain: { justifyContent: 'center' },
     backgroundHeaderLocationCss: {
         height: Scale(120), width: '100%',
-        flexDirection: 'row',
-        justifyContent: 'space-around',
-        alignItems: 'center'
+               flexDirection: 'row',
+               justifyContent: 'space-around',
+               alignItems: 'center',
+               paddingTop: Scale(30),
     },
     locationRow: {
         flexDirection: 'row',

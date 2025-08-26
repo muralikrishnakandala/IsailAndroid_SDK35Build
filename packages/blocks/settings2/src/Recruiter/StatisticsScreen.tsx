@@ -24,7 +24,7 @@ export default class StatisticsScreen extends StatisticsScreenController {
 
     renderStatisticsHeader = () => {
         return (
-            <SafeAreaView style={styles.statisticsheaderview}>
+            <View style={styles.statisticsheaderview}>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.statisticsHeaderImageStyle} >
                     <View style={styles.statisticsSafeView}>
                         <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()}>
@@ -35,7 +35,7 @@ export default class StatisticsScreen extends StatisticsScreenController {
                         </View>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -108,13 +108,13 @@ export default class StatisticsScreen extends StatisticsScreenController {
         return (
             <>
                
-                <SafeAreaView style={styles.headerSafeAreaView}>
+                <View style={styles.headerSafeAreaView}>
                     <ImageBackground source={IMG_CONST.Backgroung_img} resizeMode="cover" style={styles.headerBackground}>
                         {this.renderStatisticsHeader()}
                         {this.renderGraph()}
                         {this.state.totalViewedInYear>=0 && this.state.totalClickedInYear>=0? this.renderStatisticData():null}
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -132,11 +132,12 @@ const styles = StyleSheet.create({
         width:Dimensions.get("window").width
     },
     statisticsHeaderImageStyle: {
-        height: Scale(122),
+        height: Scale(160),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
-        justifyContent: 'center'
+        justifyContent: 'center',
+        paddingBottom:Scale(20)
     },
     statisticsheaderview: {
         height: Scale(122)

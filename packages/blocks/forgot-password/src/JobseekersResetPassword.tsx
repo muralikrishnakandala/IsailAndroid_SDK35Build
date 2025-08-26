@@ -26,13 +26,18 @@ export default class JobseekersResetPassword extends JobseekersResetPasswordCont
     return (
       <View style={styles.headContainer}>
         <View style={styles.backView}>
-          <TouchableOpacity testID="goBackID" onPress={this.goBack}>
+          <TouchableOpacity testID="goBackID" onPress={this.goBack} style = {{width:"20%"}}>
             <Image source={IMG_CONST.BackButton_img} style={styles.backImge} />
           </TouchableOpacity>
+          <View style = {{width:"60%", alignItems:"center", justifyContent:"center"}}>
           <Image
             source={IMG_CONST.Centerlogo_img}
             style={styles.centerlogoImge}
           />
+          </View>
+          <View style = {{width:"20%"}}>
+            <Text></Text>
+          </View>
         </View>
       </View>
     );
@@ -145,11 +150,9 @@ const styles = StyleSheet.create({
   },
   backView: {
     flexDirection: "row",
-    width: Scale(210),
-    marginLeft: Scale(15),
     alignItems: "center",
-    justifyContent: "space-between",
-    marginTop: Scale(20)
+    justifyContent: "center",
+    marginHorizontal: Scale(20),
   },
   loginTexts: {
     fontSize: Scale(36),

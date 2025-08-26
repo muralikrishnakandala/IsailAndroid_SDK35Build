@@ -12,7 +12,7 @@ export default class RecruiterPlanScreenFirst extends RecruiterPlanScreenFirstCo
     // Customizable Area Start
     renderHeadRecPlan = () => {
         return (
-            <SafeAreaView style={styles.headerViewPlanFirst}>
+            <View style={styles.headerViewPlanFirst}>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.headerImagePlanFirst} >
                     <View style={styles.safeViewPlanFirst}>
                         <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -21,7 +21,7 @@ export default class RecruiterPlanScreenFirst extends RecruiterPlanScreenFirstCo
                         <Image source={IMG_CONST.Centerlogo_img} style={styles.headerlogo8} />
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -118,11 +118,11 @@ const styles = StyleSheet.create({
     },
 
     headerImagePlanFirst: {
-        height: Scale(122),
+        height: Scale(170),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
-        justifyContent: 'center'
+        justifyContent: 'center',
     },
     headerViewPlanFirst: {
         height: Scale(122)

@@ -111,7 +111,7 @@ export default class AppliedJob extends AppliedJobController {
                         {
                             item.id % 2 == 0 ?
                                 <View style={[styles.verticalJobIconMainView, { backgroundColor: item.id % 2 == 0 ? "#2A4E57" : "#FFFFFF" }]}>
-                                     {item?.attributes?.joblisting?.joblisting_icon?.url !== null ? <Image source={{ uri: item?.attributes?.joblisting?.joblisting_icon?.url }} style={{
+                                     {item?.attributes?.joblisting_icon?.url !== null ? <Image source={{ uri: item?.attributes?.joblisting_icon?.url }} style={{
                                         height:50,
                                         width:51,
                                         borderRadius: 50
@@ -120,7 +120,7 @@ export default class AppliedJob extends AppliedJobController {
                                     <Image source={IMG_CONST.image_jobicon} style={styles.image_jobicon} />}
                                 </View> :
                                 <View style={[styles.verticalShipIconMainView, { backgroundColor: item.id % 2 == 0 ? "#2A4E57" : "#FFFFFF" }]}>
-                                     {item?.attributes?.joblisting?.joblisting_icon?.url !== null ? <Image source={{ uri: item?.attributes?.joblisting?.joblisting_icon?.url }} style={{
+                                     {item?.attributes?.joblisting_icon?.url !== null ? <Image source={{ uri: item?.attributes?.joblisting_icon?.url }} style={{
                                         height:50,
                                         width:51,
                                         borderRadius: 50
@@ -214,7 +214,7 @@ export default class AppliedJob extends AppliedJobController {
                         {this.searchBar()}
                         {this.jobTitle()}
 
-                        {this.state.VerticalDataArray.length !== 0 ? this.flatListData() : <><Text style={styles.noappliedJobsTxt}>You have not applied to any jobs yet.</Text></>}
+                        {this.state.VerticalDataArray?.length !== 0 ? this.flatListData() : <><Text style={styles.noappliedJobsTxt}>You have not applied to any jobs yet.</Text></>}
                     </ImageBackground>
                 </SafeAreaView>
             </>

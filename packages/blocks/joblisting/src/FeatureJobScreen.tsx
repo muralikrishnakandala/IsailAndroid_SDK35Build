@@ -26,7 +26,7 @@ export default class FeatureJobScreen extends FeatureJobScreenController {
     /* istanbul ignore next */
     renderFeatureJobHeader = () => {
         return (
-            <SafeAreaView>
+            <View>
                 <ImageBackground source={IMG_CONST.image_head} style={styles.safeFeatureJobImage} >
                     <View style={styles.safeFeatureJobView}>
                         <TouchableOpacity testID='btnFeatureJobGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -36,7 +36,7 @@ export default class FeatureJobScreen extends FeatureJobScreenController {
                         <TouchableOpacity></TouchableOpacity>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -215,13 +215,13 @@ export default class FeatureJobScreen extends FeatureJobScreenController {
         // Merge Engine - render - Start
         return (
             <>
-                <SafeAreaView style={{ flex: 1, backgroundColor: '#F7F4ED' }}>
+                <View style={{ flex: 1, backgroundColor: '#F7F4ED' }}>
                     <ImageBackground source={require('../assets/Background.png')} resizeMode="cover" style={{ flex: 1, }}>
                         {this.renderFeatureJobHeader()}
                         {this.featureJobSearchComponent()}
                         {this.recentJobComponent()}
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -237,6 +237,7 @@ const styles = StyleSheet.create({
         borderBottomRightRadius: Scale(20),
         justifyContent: 'center',
         alignSelf: 'flex-end',
+        paddingTop: Scale(30),
     },
     safeFeatureJobView: {
         flexDirection: 'row',

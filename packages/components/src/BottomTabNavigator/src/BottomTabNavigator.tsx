@@ -70,10 +70,11 @@ const renderBottomTabIcons = (iconIndex: any, isFocused: any, onPress: any) => {
         <Image
           source={isFocused ? IMG_CONST.homeActive : IMG_CONST.homeUnactive}
           style={{
-            marginTop: isFocused ? verticalScale(23) : verticalScale(20),
-            width: isFocused ? scale(24) : scale(23),
-            height: isFocused ? scale(28) : scale(23),
-            tintColor: isFocused ? "#2ABDBD" : "#D8D8D8",
+            marginTop: isFocused ? verticalScale(5) : verticalScale(12),
+            width: isFocused ? scale(42) : scale(24),
+            height: isFocused ? scale(42) : scale(24),
+            tintColor: isFocused ? "#2ABDBD" : "grey",
+            resizeMode: "contain",
           }}
         />
       );
@@ -82,10 +83,11 @@ const renderBottomTabIcons = (iconIndex: any, isFocused: any, onPress: any) => {
         <Image
           source={isFocused ? IMG_CONST.searchActive : IMG_CONST.searchUnactive}
           style={{
-            marginTop: isFocused ? verticalScale(20) : verticalScale(18),
-            width: isFocused ? scale(24) : scale(22),
-            height: isFocused ? scale(28) : scale(23),
-            tintColor: isFocused ? "#2ABDBD" : "#D8D8D8",
+            marginTop: isFocused ? verticalScale(5) : verticalScale(12),
+            width: isFocused ? scale(42) : scale(24),
+            height: isFocused ? scale(42) : scale(24),
+            tintColor: isFocused ? "#2ABDBD" : "grey",
+            resizeMode: "contain",
           }}
         />
       );
@@ -96,10 +98,11 @@ const renderBottomTabIcons = (iconIndex: any, isFocused: any, onPress: any) => {
             isFocused ? IMG_CONST.documentActive : IMG_CONST.documentUnactive
           }
           style={{
-            marginTop: isFocused ? verticalScale(20) : verticalScale(16),
-            width: isFocused ? scale(23) : scale(23),
-            height: isFocused ? scale(27) : scale(23),
-            tintColor: isFocused ? "#2ABDBD" : "#D8D8D8",
+            marginTop: isFocused ? verticalScale(5) : verticalScale(12),
+            width: isFocused ? scale(42) : scale(24),
+            height: isFocused ? scale(42) : scale(24),
+            tintColor: isFocused ? "#2ABDBD" : "grey",
+            resizeMode: "contain",
           }}
         />
       );
@@ -110,10 +113,11 @@ const renderBottomTabIcons = (iconIndex: any, isFocused: any, onPress: any) => {
             isFocused ? IMG_CONST.profileActive : IMG_CONST.profileUnactive
           }
           style={{
-            marginTop: isFocused ? verticalScale(20) : verticalScale(16),
-            width: isFocused ? scale(24) : scale(23),
-            height: isFocused ? scale(30) : scale(23),
-            tintColor: isFocused ? "#2ABDBD" : "#D8D8D8",
+            marginTop: isFocused ? verticalScale(5) : verticalScale(12),
+            width: isFocused ? scale(42) : scale(24),
+            height: isFocused ? scale(42) : scale(24),
+            tintColor: isFocused ? "#2ABDBD" : "grey",
+            resizeMode: "contain",
           }}
         />
       );

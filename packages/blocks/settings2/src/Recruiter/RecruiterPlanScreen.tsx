@@ -13,7 +13,7 @@ export default class RecruiterPlanScreen extends RecruiterPlanScreenController {
   // Customizable Area Start
   renderHeadRecPlan = () => {
     return (
-      <SafeAreaView style={styles.headerview8}>
+      <View style={styles.headerview8}>
         <ImageBackground source={IMG_CONST.Safearea_img} style={styles.headerimage8} >
           <View style={styles.safe_view8}>
             <TouchableOpacity testID='btnGoBack' style={styles.headerBack} onPress={() => this.props.navigation.goBack()}>
@@ -24,7 +24,7 @@ export default class RecruiterPlanScreen extends RecruiterPlanScreenController {
             </View>
           </View>
         </ImageBackground>
-      </SafeAreaView>
+      </View>
     )
   }
 

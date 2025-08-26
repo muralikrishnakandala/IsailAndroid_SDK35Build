@@ -7,7 +7,7 @@ import {
     View,
     Text,
     StyleSheet,
-    TouchableOpacity, ImageBackground, Image, TextInput, Modal,ScrollView,KeyboardAvoidingView
+    TouchableOpacity, ImageBackground, Image, TextInput, Modal, ScrollView, KeyboardAvoidingView
 } from "react-native";
 import Scale from "../../../../components/src/Scale";
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -28,35 +28,40 @@ export default class JobseekerChangePassword extends JobseekerChangePasswordCont
 
     renderHeader = () => {
         return (
-            <>
-                <View style={styles.renderHeaderMain}>
-                    <TouchableOpacity testID={"backButton"} style={{ top: Scale(4), position: 'absolute', zIndex: 999, justifyContent: 'center', marginTop: Scale(35), marginLeft: Scale(5) }} onPress={() => this.props.navigation.goBack()}>
-                        <Entypo name="chevron-small-left" size={Scale(34)} color="#FFFFFF" />
-                    </TouchableOpacity>
-                    <Image source={IMG_CONST.backgroundHeader} style={styles.backgroundHeaderCss} />
-
-                    <Image source={IMG_CONST.iSail} style={styles.iSailImage} />
-                </View>
-            </>
+            <View style={styles.HeaderStyle}>
+                <ImageBackground source={IMG_CONST.backgroundHeader} style={styles.headerImg} >
+                    <View style={styles.editcvheaderstyle}>
+                        <TouchableOpacity testID='backButton' onPress={() => this.props.navigation.goBack()} style={{ width: "20%" }}>
+                            <Image source={IMG_CONST.BackButton_img} style={styles.headerbackarrow} />
+                        </TouchableOpacity>
+                        <View style={{ width: "60%", alignItems: "center", alignContent: "center" }}>
+                            <Image source={IMG_CONST.Centerlogo_img} style={styles.editcvheadercenterlogo} />
+                        </View>
+                        <View style={{ width: "20%" }}>
+                            <Text></Text>
+                        </View>
+                    </View>
+                </ImageBackground>
+            </View>
         )
     }
 
     informationView = () => {
-        const {newPasswordError, currentPassError, confirmPasswordError} = this.state
+        const { newPasswordError, currentPassError, confirmPasswordError } = this.state
         return (
-            <View style={{ width: "90%", alignSelf: 'center',top:Scale(30)}}>
+            <View style={{ width: "90%", alignSelf: 'center', top: Scale(30) }}>
                 <Text style={{ fontSize: Scale(24), fontWeight: '700', color: '#193441' }}>Change Password</Text>
                 <Text style={{ marginTop: Scale(15), fontSize: 12, fontWeight: '400', color: "#193441" }}>You’ll be logged out of all sessions except this one to protect your account if anyone is trying to gain access.{"\n"}{"\n"}
                     Your password must be at least eight characters, and should include a combination of numbers, uppercase, lowercase, and special characters(!@#$%).</Text>
 
                 <View style={{ marginTop: Scale(10), }}>
                     <View style={styles.formMain} >
-                        <Text style={{ fontSize: Scale(16), fontWeight: '600',color: "#193441",  }}>Current password</Text>
+                        <Text style={{ fontSize: Scale(16), fontWeight: '600', color: "#193441", }}>Current password</Text>
                         <View style={styles.formSecondView} >
                             <TextInput
                                 testID={"txtInputCurrentPassword"}
                                 value={this.state.currentPassword}
-                                style={[styles.input, { borderColor:"#193441" }]}
+                                style={[styles.input, { borderColor: "#193441" }]}
                                 onChangeText={(text) => this.setState({ currentPassword: text })}
                                 placeholder='Enter your password'
                                 autoCapitalize='none'
@@ -87,7 +92,7 @@ export default class JobseekerChangePassword extends JobseekerChangePasswordCont
                         <View style={styles.formSecondView}>
                             <TextInput
                                 testID={"txtInputConfirmNewPassword"}
-                                style={[styles.input, { borderColor:"#193441" }]}
+                                style={[styles.input, { borderColor: "#193441" }]}
                                 value={this.state.confirmNewPassword}
                                 onChangeText={(text) => this.setState({ confirmNewPassword: text })}
                                 autoCapitalize='none'
@@ -105,11 +110,11 @@ export default class JobseekerChangePassword extends JobseekerChangePasswordCont
 
     changePassword = () => {
         return (
-            <View style={{height:Scale(200),}} >
-            <TouchableOpacity style={styles.applyNowView} testID={"btnSave"}
-                onPress={() => { this.channgePasswordApiJobSeeker() }}>
-                <Text style={styles.saveTxt}>Change Password</Text>
-            </TouchableOpacity>
+            <View style={{ height: Scale(200), }} >
+                <TouchableOpacity style={styles.applyNowView} testID={"btnSave"}
+                    onPress={() => { this.channgePasswordApiJobSeeker() }}>
+                    <Text style={styles.saveTxt}>Change Password</Text>
+                </TouchableOpacity>
             </View>
         )
     }
@@ -142,22 +147,22 @@ export default class JobseekerChangePassword extends JobseekerChangePasswordCont
         // Merge Engine - render - Start
         return (
             <>
-                <SafeAreaView style={styles.SafeAreaView}>
+                <View style={styles.SafeAreaView}>
                     <ImageBackground source={IMG_CONST.backgroundImg} resizeMode="cover" style={styles.backgroundCss}>
                         {this.renderHeader()}
                         <KeyboardAvoidingView
-                       style={styles.keyboardContainer}
-                       behavior={this.isPlatformiOS()? 'padding' : undefined} 
-                       keyboardVerticalOffset={this.isPlatformiOS()? 5 : 0}
-                   >
-                        <ScrollView showsVerticalScrollIndicator={false}>
-                            {this.informationView()}
-                            {this.changePassword()}
-                            {this.popUpModel()}
-                        </ScrollView>
+                            style={styles.keyboardContainer}
+                            behavior={this.isPlatformiOS() ? 'padding' : undefined}
+                            keyboardVerticalOffset={this.isPlatformiOS() ? 5 : 0}
+                        >
+                            <ScrollView showsVerticalScrollIndicator={false}>
+                                {this.informationView()}
+                                {this.changePassword()}
+                                {this.popUpModel()}
+                            </ScrollView>
                         </KeyboardAvoidingView>
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -166,8 +171,8 @@ export default class JobseekerChangePassword extends JobseekerChangePasswordCont
 
 // Customizable Area Start
 const styles = StyleSheet.create({
-  keyboardContainer:{ flex: 1 },
-  saveTxt: {
+    keyboardContainer: { flex: 1 },
+    saveTxt: {
         color: '#FCFFF5',
         fontSize: Scale(18),
         alignSelf: 'center'
@@ -178,7 +183,7 @@ const styles = StyleSheet.create({
         borderRadius: Scale(15), alignItems: 'center',
         justifyContent: 'center',
         marginTop: Scale(70),
-        top:Scale(30)
+        top: Scale(30)
     },
     vailidemailText: {
         fontSize: Scale(12),
@@ -187,8 +192,8 @@ const styles = StyleSheet.create({
     },
     SafeAreaView: { flex: 1 },
     backgroundCss: { flex: 1 },
-    renderHeaderMain: { justifyContent: 'center',marginBottom:Scale(-30) },
-    backgroundHeaderCss: { height: Scale(164), width: '100%' },
+    renderHeaderMain: { justifyContent: 'center' },
+    backgroundHeaderCss: { height: Scale(154), width: '100%' },
     iSailImage: { height: Scale(32), width: Scale(70), alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(45) },
     formMain: { marginTop: Scale(20) },
     formSecondView: { marginTop: Scale(10) },
@@ -197,6 +202,35 @@ const styles = StyleSheet.create({
         padding: 5,
         borderBottomWidth: 1, fontSize: 12.5
     },
-    
+    HeaderStyle: { marginBottom: Scale(-25) },
+    headerImg: {
+        height: Scale(150),
+        width: "100%",
+        borderBottomLeftRadius: Scale(24),
+        borderBottomRightRadius: Scale(24),
+        justifyContent: "center",
+        paddingTop: Scale(60),
+    },
+    editcvheaderstyle: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        marginTop: Scale(-30),
+        marginHorizontal: Scale(20),
+        paddingHorizontal: Scale(14),
+        borderBottomLeftRadius: Scale(24),
+        borderBottomRightRadius: Scale(24),
+    },
+    headerbackarrow: {
+        height: Scale(24),
+        width: Scale(24),
+        tintColor: '#FCFFF5',
+        resizeMode: 'contain'
+    },
+    editcvheadercenterlogo: {
+        height: Scale(32),
+        width: Scale(70)
+    },
+
 })
 // Customizable Area End

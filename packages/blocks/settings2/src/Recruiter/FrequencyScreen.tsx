@@ -22,7 +22,7 @@ export default class FrequencyScreen extends FrequencyScreenController {
 
     renderFrequnecyHeader = () => {
         return (
-            <SafeAreaView style={styles.frequnecyadsheaderview}>
+            <View style={styles.frequnecyadsheaderview}>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.frequencyadsheaderimage} >
                     <View style={styles.frequencySafeView}>
                         <TouchableOpacity testID='btnGoBack' style={styles.backContainer} onPress={() => this.props.navigation.goBack()}>
@@ -33,7 +33,7 @@ export default class FrequencyScreen extends FrequencyScreenController {
                         </View>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -71,12 +71,12 @@ export default class FrequencyScreen extends FrequencyScreenController {
         // Merge Engine - render - Start
         return (
             <>
-                <SafeAreaView style={styles.frequencySafeAreaView}>
+                <View style={styles.frequencySafeAreaView}>
                     <ImageBackground source={IMG_CONST.Backgroung_img} resizeMode="cover" style={styles.frequencybackground}>
                         {this.renderFrequnecyHeader()}
                         {this.renderFrequency()}
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -89,11 +89,12 @@ const styles = StyleSheet.create({
     frequencySafeAreaView: { flex: 1 },
     frequencybackground: { flex: 1 },
     frequencyadsheaderimage: {
-        height: Scale(122),
+        height: Scale(160),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
-        justifyContent: 'center'
+        justifyContent: 'center',
+        paddingBottom:Scale(20)
     },
     frequnecyadsheaderview: {
         height: Scale(122)

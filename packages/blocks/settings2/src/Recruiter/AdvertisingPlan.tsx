@@ -32,7 +32,7 @@ export default class AdvertisingPlanScreen extends AdvertisingPlanScreenControll
 
     renderHeader = () => {
         return (
-            <SafeAreaView style={styles.adsheaderview}>
+            <View style={styles.adsheaderview}>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.adsheaderimage} >
                     <View style={styles.adsSafeView}>
                         <TouchableOpacity testID='btnGoBack' style={{zIndex:4}} onPress={() => this.props.navigation.goBack()}>
@@ -43,7 +43,7 @@ export default class AdvertisingPlanScreen extends AdvertisingPlanScreenControll
                         </View>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -184,13 +184,13 @@ export default class AdvertisingPlanScreen extends AdvertisingPlanScreenControll
         // Merge Engine - render - Start
         return (
             <>
-                <SafeAreaView style={styles.SafeAreaView2}>
+                <View style={styles.SafeAreaView2}>
                     <ImageBackground source={IMG_CONST.Backgroung_img} resizeMode="cover" style={styles.backgroundCss2}>
                         {this.renderHeader()}
                         {this.generalOptions()}
                         {this.renderAds()}
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -209,11 +209,13 @@ const styles = StyleSheet.create({
         marginHorizontal: Scale(40)
     },
     adsheaderimage: {
-        height: Scale(122),
+        height: Scale(160),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
-        justifyContent: 'center'
+        justifyContent: 'center',
+        paddingBottom: Scale(20),
+        paddingTop: Scale(30)
     },
     adsheaderview: {
         height: Scale(122)

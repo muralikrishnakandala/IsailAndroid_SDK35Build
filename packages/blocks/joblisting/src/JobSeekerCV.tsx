@@ -26,14 +26,19 @@ export default class JobSeekerCV extends JobSeekerCVController {
                         <TouchableOpacity
                             testID="btnGoBack"
                             onPress={() => this.props.navigation.goBack()}
+                            style = {{width:"20%"}}
                         >
                             <Image
                                 source={IMG_CONST.Backbutton_img}
                                 style={styles.jobSeakerBackarrow}
                             />
                         </TouchableOpacity>
+                        <View style = {{width:"60%", alignItems:"center",alignContent:"center"}}>
                         <Text style={styles.jobSeakerHearderTitle}>Job Seeker CV</Text>
+                        </View>
+                        <View style = {{width:"20%"}}>
                         <Text></Text>
+                        </View>
                     </View>
                 </ImageBackground>
             </View>
@@ -152,21 +157,23 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFFCF7",
     },
     styleScroll:{paddingTop:Scale(20)},
-    jobSeekerCVSafeareaview: {marginBottom:Scale(-25)},
+    jobSeekerCVSafeareaview: {marginBottom:Scale(-25),},
     jobSeekerCVSafeimage: {
-        height: Scale(150),
+        height: Scale(130),
         width: "100%",
-        borderBottomLeftRadius: Scale(20),
-        borderBottomRightRadius: Scale(20),
+        borderBottomLeftRadius: Scale(24),
+        borderBottomRightRadius: Scale(24),
         justifyContent: "center",
+        paddingTop:Scale(60)
     },
     jobSeekerCVSafeView: {
         flexDirection: "row",
-        height: Scale(150),
+        height: "100%",
         alignItems: "center",
         justifyContent: "space-between",
         marginTop: Scale(-30),
         marginHorizontal: Scale(20),
+        paddingHorizontal: Scale(14),
     },
     jobSeakerHearderTitle: { fontSize: Scale(24), fontWeight: "700", color: "#FCFFF5" },
     jobSeakerBackarrow: {

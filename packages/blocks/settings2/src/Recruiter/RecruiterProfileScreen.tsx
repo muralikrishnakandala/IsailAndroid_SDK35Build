@@ -134,12 +134,12 @@ export default class RecruiterProfileScreen extends RecruiterProfileScreenContro
         // Merge Engine - render - Start
         return (
             <>
-                <SafeAreaView style={styles.SafeAreaView2}>
+                <View style={styles.SafeAreaView2}>
                     <ImageBackground source={IMG_CONST.backgroundImg} resizeMode="cover" style={styles.backgroundCss1}>
                         {this.renderHeaderRecProfile()}
                         {this.listItems1()}
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -151,9 +151,9 @@ const styles = StyleSheet.create({
     SafeAreaView2: { flex: 1 },
     backgroundCss1: { flex: 1 },
     renderHeaderMain1: { justifyContent: 'center' },
-    backgroundHeaderCss1: { height: Scale(164), width: '100%' },
-    iSailImage: { height: Scale(32), width: Scale(70), alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(45) },
-    profilePicImage: { alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(87), height: Scale(90), width: Scale(90), borderRadius: Scale(50) },
+    backgroundHeaderCss1: { height: Scale(180), width: '100%',},
+    iSailImage: { height: Scale(32), width: Scale(70), alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(60) },
+    profilePicImage: { alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(100), height: Scale(80), width: Scale(80), borderRadius: Scale(50) },
     profilePicImageNotUpdate: { alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(80), height: Scale(125), width: Scale(125), borderRadius: Scale(50) },
     listItemsTouchable1: { borderBottomWidth: 1, borderBottomColor: '#D1DBBD', backgroundColor: 'transparent', height: Scale(65), width: '88%', alignSelf: 'center', flexDirection: 'row', justifyContent: 'space-between' },
     scrollViewRecProfile: {

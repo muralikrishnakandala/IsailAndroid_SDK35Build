@@ -12,16 +12,21 @@ export default class JobseekerPlanScreenFirst extends JobseekerPlanScreenFirstCo
     // Customizable Area Start
     renderHeadRecPlan = () => {
         return (
-            <SafeAreaView style={styles.headerViewPlanFirstContainer}>
+            <View style={styles.headerViewPlanFirstContainer}>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.headerImagePlanFirstContainer} >
                     <View style={styles.safeViewPlanFirstContainer}>
-                        <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
+                        <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} style = {{width:"20%"}}>
                             <Image source={IMG_CONST.BackButton_img} style={styles.back_arrowContent} />
                         </TouchableOpacity>
+                        <View style= {{width:"60%", alignItems: "center", alignContent: "center"}}>
                         <Image source={IMG_CONST.Centerlogo_img} style={styles.headerlogoContent} />
+                        </View>
+                        <View style = {{width:"20%"}}>
+                            <Text></Text>
+                        </View>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -139,22 +144,24 @@ const styles = StyleSheet.create({
         width: Scale(22)
     },
     headerImagePlanFirstContainer: {
-        height: Scale(122),
-        width: "100%",
-        borderBottomLeftRadius: Scale(20),
-        borderBottomRightRadius: Scale(20),
-        justifyContent: 'center'
+          height: Scale(170), width: '100%',
+                      flexDirection: 'row',
+                      justifyContent: 'space-around',
+                      alignItems: 'center',
+                      paddingTop: Scale(20),
     },
     headerViewPlanFirstContainer: {
         height: Scale(122)
     },
     safeViewPlanFirstContainer: {
-        flexDirection: 'row',
-        width: Scale(220),
-        marginLeft: Scale(15),
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginTop: Scale(-20)
+        flexDirection: "row",
+               alignItems: "center",
+               justifyContent: "space-between",
+               marginTop: Scale(-30),
+               marginHorizontal: Scale(20),
+               paddingHorizontal: Scale(14),
+               borderBottomLeftRadius: Scale(24),
+               borderBottomRightRadius: Scale(24),
 
     },
     monthtext: {

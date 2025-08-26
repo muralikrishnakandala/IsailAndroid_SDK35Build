@@ -7,7 +7,7 @@ import MessageEnum, {
 import { runEngine } from "../../../framework/src/RunEngine";
 
 // Customizable Area Start
-import { getStorageData } from "../../../framework/src/Utilities";
+import { getStorageData, removeStorageData } from "../../../framework/src/Utilities";
 // Customizable Area End
 
 export const configJSON = require("./config");
@@ -65,6 +65,7 @@ export default class SplashscreenController extends BlockComponent<
   async componentDidMount() {
     super.componentDidMount();
     // Customizable Area Start
+     removeStorageData("CVData");
     setTimeout(() => {
       this.goToHome();
     }, this.state.timeout);

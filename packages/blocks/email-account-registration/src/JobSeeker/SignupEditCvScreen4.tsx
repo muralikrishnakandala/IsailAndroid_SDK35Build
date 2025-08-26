@@ -12,7 +12,7 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController {
     // Customizable Area Start
     renderHeaderEditCv4 = () => {
         return (
-            <SafeAreaView>
+            <View>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.HeaderImage} >
                     <View style={styles.headerViewStyle}>
                         <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -21,7 +21,7 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController {
                         <Image source={IMG_CONST.Centerlogo_img} style={styles.headCenterLogo} />
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -145,11 +145,12 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController {
                             containerStyle={{ padding: Scale(15), width: '90%' }}
                             itemContainerStyle={{ padding: Scale(6) }}
                             search
+                            dropdownPosition={'top'}
                             maxHeight={300}
                             labelField="name"
                             valueField="code"
                             searchPlaceholder="Search..."
-                            value={license.issue_country}
+                            value={license.issue_country_code}
                             placeholder="Enter Country of issue"
                             // placeholderTextColor='#7B898D'
                             onChangeText={(text) => this.updateLicenseField(index, 'issue_country', text)}
@@ -232,11 +233,13 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFCF7'
     },
     HeaderImage: {
-        height: Scale(122),
+        height: Scale(160),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
-        justifyContent: 'center'
+        justifyContent: 'center',
+        paddingTop: Scale(30),
+        paddingBottom: Scale(20)
     },
     headerViewStyle: {
         flexDirection: 'row',
@@ -362,6 +365,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         borderBottomColor: '#193441',
         borderBottomWidth: Scale(1),
+        paddingHorizontal:Scale(10)
     },
     itemEditCV4: {
         padding: 10,
@@ -375,6 +379,7 @@ const styles = StyleSheet.create({
     },
     placeholderStyleEditCV4: {
         fontSize: Scale(14.5),
+        color:"#7B898D",
     },
     selectedTextStyleEditCV4: {
         fontSize: Scale(14),

@@ -27,14 +27,17 @@ export default class TermConditionScreen extends TermConditionScreenController {
                     <ImageBackground source={IMG_CONST.backgroundHeader} style={{...styles.headerTermImgBack,marginBottom:Scale(-10)}} >
                         <View style={styles.headerTermContainer}>
                             <TouchableOpacity
-                                style={{ top: Scale(4), right: Scale(15) }}
+                                style={{width:"18%"}}
                                 testID="btnTermConditionGoBack"
                                 onPress={() => this.props.navigation.goBack()}
                             >
                                 <Entypo name="chevron-small-left" size={Scale(34)} color="#FFFFFF" />
                             </TouchableOpacity>
+                            <View style = {{ width: "64%", alignItems: "center", alignContent: "center" }}>
+
                             <Text style={styles.hearderTermTitle}>Terms and conditions</Text>
-                            <TouchableOpacity></TouchableOpacity>
+                            </View>
+                            <View style = {{width:"18%"}}><Text></Text></View>
                         </View>
                     </ImageBackground>
                 </View>
@@ -75,6 +78,7 @@ const styles = StyleSheet.create({
         borderBottomRightRadius: Scale(20),
         justifyContent: 'center',
         alignSelf: 'flex-end',
+        paddingTop: Scale(20),
     },
     headerTermContainer: {
         flexDirection: 'row',
@@ -83,7 +87,7 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         marginHorizontal: Scale(20),
     },
-    hearderTermTitle: { fontSize: Scale(24), fontWeight: '700', color: '#FCFFF5', right: 15 },
+    hearderTermTitle: { fontSize: Scale(24), fontWeight: '700', color: '#FCFFF5' },
     arrowTermBack: {
         height: Scale(24),
         width: Scale(24),

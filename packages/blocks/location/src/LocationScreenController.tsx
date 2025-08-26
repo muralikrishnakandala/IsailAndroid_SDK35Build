@@ -8,7 +8,7 @@ import { runEngine } from "../../../framework/src/RunEngine";
 
 // Customizable Area Start
 import StorageProvider from "../../../framework/src/StorageProvider"
-import { Alert, AsyncStorage } from "react-native";
+import { Alert } from "react-native";
 // Customizable Area End
 export const configJSON = require("./config");
 export let splashClientSDKObj: any = null;
@@ -46,6 +46,7 @@ export default class LocationScreenController extends BlockComponent<
     // Customizable Area Start
     LocationApiCallId: any;
     LocationPatchApiCallId: any;
+    timeout:any;
     // Customizable Area End
 
     constructor(props: Props) {
@@ -78,7 +79,8 @@ export default class LocationScreenController extends BlockComponent<
 
     async componentDidMount() {
         // Customizable Area Start
-        const userType = await AsyncStorage.getItem("userType");
+        const userType = await StorageProvider.get("userType");
+        console.log("userType=========>", userType)
         this.setState({ userType: userType })
         this.LocationApiCall('');
         this.loadSelectedCity();
@@ -157,7 +159,6 @@ export default class LocationScreenController extends BlockComponent<
 
     LocationApiCall = async (text: string) => {
         const token = await StorageProvider.get("authToken");
-        console.log(text,"textttttt")
         let endPointSearchUrl = `get_locations?only_city=false`
         if (text) endPointSearchUrl = `get_locations?location=${text}&only_city=false`
 
@@ -227,9 +228,21 @@ export default class LocationScreenController extends BlockComponent<
         }
     };
     searchLocation = (text: string) => {
-        console.log(text, "textttttttttt")
-        this.setState({ searchCity: text })
-        this.LocationApiCall(text)
+        // console.log(text, "textttttttttt")
+        // this.setState({ searchCity: text },()=>{
+        //     if(this.state.searchCity.length >= 3){
+        //         this.LocationApiCall(this.state.searchCity)
+        //     }
+        // })
+    console.log(text, "textttttttttt");
+    this.setState({ searchCity: text }, () => {
+      if (this.state.searchCity.length >= 3) {
+        clearTimeout(this.timeout);
+        this.timeout = setTimeout(() => {
+          this.LocationApiCall(this.state.searchCity);
+        }, 500);
+      }
+    });
     };
     // Customizable Area End
 }

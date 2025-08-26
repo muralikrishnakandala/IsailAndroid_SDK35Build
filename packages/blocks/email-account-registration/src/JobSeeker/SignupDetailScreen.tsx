@@ -17,20 +17,25 @@ export default class SignupDetailScreen extends SignupDetailScreenController {
   // Customizable Area Start
   renderHeader = () => {
     return (
-      <SafeAreaView style={styles.safeareaview}>
+        <View style={styles.jobSeekerCVSafeareaview}>
         <ImageBackground source={IMG_CONST.Safearea_img} style={styles.safeimage} >
           <View style={styles.safeView}>
             {this.state.signup1 !== true ?
-              <TouchableOpacity testID='btnGoBack' onPress={this.btnBack} >
+              <TouchableOpacity testID='btnGoBack' onPress={this.btnBack} style = {{width:"20%"}}  >
                 <Image source={IMG_CONST.BackButton_img} style={styles.backarrow} />
               </TouchableOpacity>
               :
               <View style={styles.backarrowViewNone} />
             }
+             <View style = {{width:"60%", alignItems:"center",alignContent:"center"}}>
             <Image source={IMG_CONST.Centerlogo_img} style={styles.centerlogoimg} />
+             </View>
+            <View style={{ width: "20%" }}>
+              <Text></Text>
+            </View>
           </View>
         </ImageBackground>
-      </SafeAreaView>
+      </View>
     )
   }
   renderSign = () => {
@@ -205,7 +210,7 @@ export default class SignupDetailScreen extends SignupDetailScreenController {
               style={{ flex: 1 }}
             />
             :
-            <Text style={styles.documentText}> {this.state.healthCertificate.length !== 0 ? "Upload another" : "healthdocument1.pdf"}</Text>
+            <Text style={styles.documentText}> {this.state.healthCertificate.length !== 0 ? "Upload another" : ""}</Text>
           }
         </View>
         <View>
@@ -629,19 +634,25 @@ const styles = StyleSheet.create({
     marginBottom: Scale(-16)
   },
   safeimage: {
-    height: Scale(122),
-    width: "100%",
-    borderBottomLeftRadius: Scale(20),
-    borderBottomRightRadius: Scale(20),
-    justifyContent: 'center'
+       height: Scale(170),
+       width: "100%",
+       borderBottomLeftRadius: Scale(24),
+       borderBottomRightRadius: Scale(24),
+       justifyContent: "center",
+       paddingTop: Scale(40),
+       paddingBottom: Scale(24),
   },
+   jobSeekerCVSafeareaview: { marginBottom: Scale(-25) },
   safeView: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    width: Scale(220),
-    marginLeft: Scale(15),
-    justifyContent: 'space-between',
-    marginTop: Scale(-20)
+     flexDirection: "row",
+        height: "100%",
+        alignItems: "center",
+        justifyContent: "space-between",
+        marginTop: Scale(-30),
+        marginHorizontal: Scale(20),
+        paddingHorizontal: Scale(14),
+        borderBottomLeftRadius: Scale(24),
+        borderBottomRightRadius: Scale(24),
   },
   backarrow: {
     height: Scale(24),

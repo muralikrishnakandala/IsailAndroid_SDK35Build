@@ -1,4 +1,4 @@
-import { Text, StyleSheet, View, SafeAreaView, Image, TouchableOpacity, ImageBackground, ScrollView, ActivityIndicator,KeyboardAvoidingView } from 'react-native'
+import { Text, StyleSheet, View, SafeAreaView, Image, TouchableOpacity, ImageBackground, ScrollView, ActivityIndicator, KeyboardAvoidingView } from 'react-native'
 // Customizable Area Start
 import React from 'react'
 import LoginScreenController from "./LoginScreenController";
@@ -13,10 +13,16 @@ export default class LoginScreen extends LoginScreenController {
             <SafeAreaView style={styles.backView}>
                 <TouchableOpacity testID='btnGoBack'
                     onPress={this.backButton}
+                    style={{ width: "20%" }}
                 >
                     <Image source={IMG_CONST.Backbutton_img} style={styles.backImg} />
                 </TouchableOpacity>
-                <Image source={IMG_CONST.Centerlogo_img} style={styles.centerlogoImg} />
+                <View style={{ width: "60%", alignItems: "center", justifyContent: "center" }}>
+                    <Image source={IMG_CONST.Centerlogo_img} style={styles.centerlogoImg} />
+                </View>
+                <View style={{ width: "20%" }}>
+                    <Text></Text>
+                </View>
             </SafeAreaView>
         )
     }
@@ -122,11 +128,10 @@ const styles = StyleSheet.create({
     },
     backView: {
         flexDirection: 'row',
-        width: Scale(210),
-        marginLeft: Scale(15),
         alignItems: 'center',
-        justifyContent: 'space-between',
-        marginTop: Scale(20)
+        justifyContent: 'center',
+        marginTop: Scale(20),
+        marginHorizontal: Scale(20)
     },
     backImg: {
         height: Scale(24),

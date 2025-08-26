@@ -12,7 +12,7 @@ export default class JobApply extends JobApplyController {
     // Customizable Area Start
     renderHead1 = () => {
         return (
-            <SafeAreaView style={styles.safeareaview}>
+            <View style={styles.safeareaview}>
                 <ImageBackground source={IMG_CONST.image_head} style={styles.safeimage} >
                     <View style={styles.safeView}>
                         <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -22,7 +22,7 @@ export default class JobApply extends JobApplyController {
                         <TouchableOpacity></TouchableOpacity>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -91,7 +91,7 @@ export default class JobApply extends JobApplyController {
 
                 <View style={styles.formMain}>
                     <Text style={styles.mainTextName}>Resume</Text>
-                    {this.state.cvCertificates.length > 0 &&
+                    {this.state.cvCertificates?.length > 0 &&
                         <View style={styles.ResumeMain}>
                             <View style={styles.ResumeSecond}>
                                 <Text style={styles.PDF}>PDF</Text>
@@ -106,7 +106,7 @@ export default class JobApply extends JobApplyController {
                     <TouchableOpacity style={styles.UploadCvTouchable} testID={"btnUploadCVCert"} onPress={() => this.uploadCVCert()}>
                         <View style={styles.UploadCvView}>
                             <Image source={IMG_CONST.UploadImage} style={styles.imgUpload} />
-                            <Text style={styles.UploadCvText}>{this.state.cvCertificates.length > 0 ? "Upload another" : "Upload CV"}</Text>
+                            <Text style={styles.UploadCvText}>{this.state.cvCertificates?.length > 0 ? "Upload another" : "Upload CV"}</Text>
                         </View>
                     </TouchableOpacity>
                     <Text style={{
@@ -219,7 +219,7 @@ export default class JobApply extends JobApplyController {
         return (
             <View style={styles.formMain}>
                 <Text style={styles.mainTextName} testID="trainingCertificatesText">Training Certificates</Text>
-                {this.state.uploadedTrainingCertificates.length > 0 && this.state.uploadedTrainingCertificates.map((certificate, index) => {
+                {this.state.uploadedTrainingCertificates?.length > 0 && this.state.uploadedTrainingCertificates.map((certificate, index) => {
                     /* istanbul ignore next */
                     return (
                         <View key={index} style={styles.ResumeMain}>
@@ -277,6 +277,7 @@ const styles = StyleSheet.create({
         borderBottomRightRadius: Scale(20),
         justifyContent: 'center',
         alignSelf: 'flex-end',
+        paddingTop: Scale(30),
     },
     safeView: {
         flexDirection: 'row',

@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* JobPortalTanujTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* JobPortalTanujTests.m */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
-		13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB11A68108700A75B9A /* LaunchScreen.xib */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		24B5C5C904527EF27165205C /* libPods-JobPortalTanuj.a in Frameworks */ = {isa = PBXBuildFile; fileRef = DEB1FE78D861EF660CF91934 /* libPods-JobPortalTanuj.a */; };
@@ -18,6 +17,7 @@
 		2D02E4BF1E0B4AB3006451C7 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		2D9857BC3EA84B06B11094A7 /* FontAwesome5_Brands.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ADC341D7DAA6462DB584D9F7 /* FontAwesome5_Brands.ttf */; };
 		2DCD954D1E0B4F2C00145EB5 /* JobPortalTanujTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* JobPortalTanujTests.m */; };
+		375EC95F2E3946BB0095F0B6 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = 375EC95E2E3946BB0095F0B6 /* assets */; };
 		3B45804E3E8848438C210902 /* Octicons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C5E90CB70979485D9538D001 /* Octicons.ttf */; };
 		424F16F27A9B4D4186B4513C /* AntDesign.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BA3B1A7EE14A41D28C7143BC /* AntDesign.ttf */; };
 		4E9811A4494D426CBF3F2947 /* SimpleLineIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7E6F01E398A14C778F18448F /* SimpleLineIcons.ttf */; };
@@ -130,7 +130,6 @@
 		13B07F961A680F5B00A75B9A /* JobPortalTanuj.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JobPortalTanuj.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = JobPortalTanuj/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = JobPortalTanuj/AppDelegate.m; sourceTree = "<group>"; };
-		13B07FB21A68108700A75B9A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = JobPortalTanuj/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = JobPortalTanuj/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = JobPortalTanuj/main.m; sourceTree = "<group>"; };
@@ -140,6 +139,7 @@
 		2D02E47B1E0B4A5D006451C7 /* JobPortalTanuj-tvOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "JobPortalTanuj-tvOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D02E4901E0B4A5D006451C7 /* JobPortalTanuj-tvOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "JobPortalTanuj-tvOSTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2DD522D02BFDEBDB003C8767 /* JobPortalTanuj.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = JobPortalTanuj.entitlements; path = JobPortalTanuj/JobPortalTanuj.entitlements; sourceTree = "<group>"; };
+		375EC95E2E3946BB0095F0B6 /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = assets; sourceTree = "<group>"; };
 		4362386E957545799817197D /* libRNWatermark.a */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = archive.ar; path = libRNWatermark.a; sourceTree = "<group>"; };
 		4A2F7FCCCDBF461DAC64B283 /* EvilIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = EvilIcons.ttf; path = "../../../node_modules/react-native-vector-icons/Fonts/EvilIcons.ttf"; sourceTree = "<group>"; };
 		588C9C0011C24EF584DB29E1 /* MaterialIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = MaterialIcons.ttf; path = "../../../node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf"; sourceTree = "<group>"; };
@@ -291,7 +291,6 @@
 				D8F15446240EFB61002E4D93 /* GoogleService-Info.plist */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
-				13B07FB11A68108700A75B9A /* LaunchScreen.xib */,
 				008F07F21AC5B25A0029DE68 /* main.jsbundle */,
 				13B07FB71A68108700A75B9A /* main.m */,
 				D8E770AD26F2697200B81196 /* JobPortalTanuj-Bridging-Header.h */,
@@ -368,6 +367,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				375EC95E2E3946BB0095F0B6 /* assets */,
 				13B07FAE1A68108700A75B9A /* JobPortalTanuj */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* JobPortalTanujTests */,
@@ -532,6 +532,7 @@
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				77E76EFEEADF720D2FA825CE /* [CP] Embed Pods Frameworks */,
+				375EC9602E39DBCE0095F0B6 /* Strip Bitcode from Frameworks */,
 				CFA8C2AB38825D8B6D5A7A4F /* [CP] Copy Pods Resources */,
 				0AE7EB30EF0FB419266C0E1D /* [CP-User] [RNFB] Core Configuration */,
 			);
@@ -645,6 +646,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				375EC95F2E3946BB0095F0B6 /* assets in Resources */,
 				D881840723DFB49100EAF77B /* main.jsbundle in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				D81E529527C6880800F54E64 /* Roboto-Thin.ttf in Resources */,
@@ -656,7 +658,6 @@
 				D81E52A227C6880800F54E64 /* Gelion-RegularItalic.ttf in Resources */,
 				D81E52A027C6880800F54E64 /* Gelion-Thin.ttf in Resources */,
 				D81E529B27C6880800F54E64 /* Gelion-BoldItalic.ttf in Resources */,
-				13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */,
 				D81E528427C6880800F54E64 /* Gilroy-Regular.ttf in Resources */,
 				424F16F27A9B4D4186B4513C /* AntDesign.ttf in Resources */,
 				C665066D77C04AA09DC57593 /* Entypo.ttf in Resources */,
@@ -763,7 +764,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 1;
 			shellPath = /bin/sh;
-			shellScript = "export NODE_BINARY=/Users/muralikrishna/.nvm/versions/node/v18.18.2/bin/node\nexport NODE_OPTIONS=--openssl-legacy-provider\nexport EXTRA_PACKAGER_ARGS=\"--entry-file packages/mobile/index.js\"\n\n../../../node_modules/react-native/scripts/react-native-xcode.sh\n";
+			shellScript = "# Dynamically set Node path using nvm (if installed)\nif [ -z \"$NODE_BINARY\" ]; then\n  export NODE_BINARY=$(which node)\nfi\n\n# Fallback in case 'which node' fails (replace with your actual path if needed)\nif [ -z \"$NODE_BINARY\" ]; then\n  export NODE_BINARY=/usr/local/bin/node\nfi\n\nexport NODE_OPTIONS=--openssl-legacy-provider\nexport EXTRA_PACKAGER_ARGS=\"--entry-file packages/mobile/index.js\"\n\n../../../node_modules/react-native/scripts/react-native-xcode.sh\n";
 		};
 		0AE7EB30EF0FB419266C0E1D /* [CP-User] [RNFB] Core Configuration */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -791,6 +792,24 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "export NODE_BINARY=node\n../../../node_modules/react-native/scripts/react-native-xcode.sh";
+		};
+		375EC9602E39DBCE0095F0B6 /* Strip Bitcode from Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Strip Bitcode from Frameworks";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "find \"${CODESIGNING_FOLDER_PATH}\" -name '*.framework' -print0 | while read -d $'\\0' framework; do\n  xcrun bitcode_strip -r \"$framework/$(basename \"${framework%.*}\")\" -o \"$framework/$(basename \"${framework%.*}\")\"\ndone\n";
 		};
 		502AF884A5B680C2ABF2318A /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -1055,18 +1074,6 @@
 		};
 /* End PBXTargetDependency section */
 
-/* Begin PBXVariantGroup section */
-		13B07FB11A68108700A75B9A /* LaunchScreen.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				13B07FB21A68108700A75B9A /* Base */,
-			);
-			name = LaunchScreen.xib;
-			path = JobPortalTanuj;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
-
 /* Begin XCBuildConfiguration section */
 		00E356F61AD99517003FC87E /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -1146,7 +1153,7 @@
 				CODE_SIGN_ENTITLEMENTS = JobPortalTanuj/JobPortalTanuj.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 402;
+				CURRENT_PROJECT_VERSION = 603;
 				DEAD_CODE_STRIPPING = NO;
 				DEVELOPMENT_TEAM = U3YRCFVPJ6;
 				EXCLUDED_ARCHS = "";
@@ -1159,7 +1166,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.4.2;
+				MARKETING_VERSION = 0.6.3;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -1184,7 +1191,7 @@
 				CODE_SIGN_ENTITLEMENTS = JobPortalTanuj/JobPortalTanuj.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 402;
+				CURRENT_PROJECT_VERSION = 603;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = U3YRCFVPJ6;
 				EXCLUDED_ARCHS = "";
@@ -1197,7 +1204,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.4.2;
+				MARKETING_VERSION = 0.6.3;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -1439,6 +1446,15 @@
 					"-ld_classic",
 					"-Wl",
 					"-ld_classic",
+					"-Wl",
+					"-ld_classic",
+					"-Wl",
+					"-ld_classic",
+					"-Wl",
+					"-ld_classic",
+					"-Wl",
+					"-ld_classic",
+					"-Wl -ld_classic ",
 				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../../../node_modules/react-native";
 				SDKROOT = iphoneos;
@@ -1515,6 +1531,15 @@
 					"-ld_classic",
 					"-Wl",
 					"-ld_classic",
+					"-Wl",
+					"-ld_classic",
+					"-Wl",
+					"-ld_classic",
+					"-Wl",
+					"-ld_classic",
+					"-Wl",
+					"-ld_classic",
+					"-Wl -ld_classic ",
 				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../../../node_modules/react-native";
 				SDKROOT = iphoneos;

@@ -96,12 +96,12 @@ export default class RecruiterSettingsScreen extends RecruiterSettingsScreenCont
         // Merge Engine - render - Start
         return (
             <>
-                <SafeAreaView style={styles.SafeAreaView3}>
+                <View style={styles.SafeAreaView3}>
                     <ImageBackground resizeMode="cover" source={IMG_CONST.backgroundImg} style={styles.backgroundCss3}>
                         {this.HeaderOfRecSetting()}
                         {this.recListItems()}
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End

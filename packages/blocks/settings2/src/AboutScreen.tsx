@@ -78,12 +78,12 @@ export default class AboutScreen extends AboutScreenController {
         // Merge Engine - render - Start
         return (
             <>
-                <SafeAreaView style={styles.SafeAreaView}>
+                <View style={styles.SafeAreaView}>
                     <ImageBackground source={IMG_CONST.backgroundImg} resizeMode="cover" style={styles.backgroundCss}>
                         {this.renderHeader()}
                         {this.informationView()}
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
     SafeAreaView: { flex: 1 },
     backgroundCss: { flex: 1 },
     renderHeaderMain: { justifyContent: 'center' },
-    backgroundHeaderCss: { height: Scale(120), width: '100%', flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center' },
+    backgroundHeaderCss: { height: Scale(120), width: '100%', flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', paddingTop:Scale(30) },
     iSailImage: { height: Scale(32), width: Scale(70), alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(45) },
     headingTexts:{ color: "#193441", fontSize: Scale(14), fontWeight: '700' },
     subHeadingText:{ color: '#193441',fontSize:12,fontWeight:"400",marginTop:Scale(8) },

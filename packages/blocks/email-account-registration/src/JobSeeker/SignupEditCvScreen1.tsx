@@ -12,16 +12,21 @@ export default class SignupEditCvScreen1 extends SignupEditCvScreenController1 {
     // Customizable Area Start
     renderHead = () => {
         return (
-            <SafeAreaView style={styles.HeaderStyle}>
+            <View style={styles.HeaderStyle}>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.headerImg} >
                     <View style={styles.editcvheaderstyle}>
-                        <TouchableOpacity testID='btnGoBack' onPress={this.handleGoBackEditCV1} >
+                        <TouchableOpacity testID='btnGoBack' onPress={this.handleGoBackEditCV1} style = {{ width: "20%" }}>
                             <Image source={IMG_CONST.BackButton_img} style={styles.headerbackarrow} />
                         </TouchableOpacity>
+                        <View style = {{width:"60%", alignItems:"center",alignContent:"center"}}>
                         <Image source={IMG_CONST.Centerlogo_img} style={styles.editcvheadercenterlogo} />
+                        </View>
+                        <View style = {{width:"20%"}}>
+                            <Text></Text>
+                        </View>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
     /* istanbul ignore next */
@@ -229,7 +234,7 @@ export default class SignupEditCvScreen1 extends SignupEditCvScreenController1 {
                         containerStyle={{ padding: Scale(15), width: '90%' }}
                         itemContainerStyle={{ padding: Scale(7) }}
                         data={this.state.airportList}
-                        dropdownPosition="auto"
+                        dropdownPosition="top"
                         search
                         maxHeight={300}
                         labelField="name"
@@ -306,7 +311,7 @@ export default class SignupEditCvScreen1 extends SignupEditCvScreenController1 {
 }
 // Customizable Area Start
 const styles = StyleSheet.create({
-    HeaderStyle :{marginBottom:Scale(-30)},
+    HeaderStyle :{marginBottom:Scale(-25)},
     containerTop:{paddingTop:Scale(30)},
     keyboardContainer:{ flex: 1 },
     container: {
@@ -314,19 +319,23 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFCF7'
     },
     headerImg: {
-        height: Scale(122),
-        width: "100%",
-        borderBottomLeftRadius: Scale(20),
-        borderBottomRightRadius: Scale(20),
-        justifyContent: 'center'
+         height: Scale(170),
+              width: "100%",
+              borderBottomLeftRadius: Scale(24),
+              borderBottomRightRadius: Scale(24),
+              justifyContent: "center",
+              paddingTop: Scale(40),
+              paddingBottom: Scale(24),
     },
     editcvheaderstyle: {
-        flexDirection: 'row',
-        width: Scale(220),
-        marginLeft: Scale(15),
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginTop: Scale(-20)
+        flexDirection: "row",
+               alignItems: "center",
+               justifyContent: "space-between",
+               marginTop: Scale(-30),
+               marginHorizontal: Scale(20),
+               paddingHorizontal: Scale(14),
+               borderBottomLeftRadius: Scale(24),
+               borderBottomRightRadius: Scale(24),
     },
     headerbackarrow: {
         height: Scale(24),
@@ -378,7 +387,7 @@ const styles = StyleSheet.create({
         fontWeight: '400',
         color: '#fff'
     },
-    textInput: { marginHorizontal: Scale(20), borderBottomColor: '#193441', borderBottomWidth: Scale(1), paddingVertical: Scale(6) },
+    textInput: { marginHorizontal: Scale(20), borderBottomColor: '#193441', borderBottomWidth: Scale(1), paddingVertical: Scale(6), marginTop:Scale(10) },
     datePickerView: {
         height: Scale(95),
         width: '90%',
@@ -430,10 +439,10 @@ const styles = StyleSheet.create({
         borderBottomColor: '#193441',
         borderBottomWidth: Scale(1),
         position: 'relative',
-        paddingHorizontal: 8,
     },
     placeholderStyle: {
         fontSize: Scale(14.5),
+        color: "#7B898D",
     },
     selectedTextStyle: {
         fontSize: Scale(14),

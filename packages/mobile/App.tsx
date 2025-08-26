@@ -262,6 +262,7 @@ import RecruiterAdsUpload from '../blocks/joblisting/src/Recruiter/RecruiterAdsU
 import NoInternet from '../components/src/NoInternet'
 import PrivacyPolicyScreen from '../blocks/settings2/src/PrivacyPolicyScreen';
 import FAQScreen from "../blocks/settings2/src/FAQScreen";
+import { navigationRef } from './NavigationService';
 const RootStackNavigator = createStackNavigator();
 const config = {
   animation: 'spring',
@@ -380,10 +381,10 @@ const linking = {
   configDeepLink,
 };
 
-const navigationRef: any = React.createRef();
+// const navigationRef: any = React.createRef();
 const isReadyRef: any = React.createRef();
 
-function navigate(name, params) {
+function navigate(name:any, params:any) {
   if (isReadyRef.current && navigationRef.current) {
     // Perform navigation if the app has mounted
     navigationRef.current.navigate(name, params);

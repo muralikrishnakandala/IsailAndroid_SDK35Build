@@ -15,7 +15,7 @@ export default class RecruiterAdsUpload extends RecruiterAdsUploadController {
     // Customizable Area Start
     renderHeadEditRecUploadAds = () => {
         return (
-            <SafeAreaView>
+            <View>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.headerImgSyleOfAds} >
                     <View style={styles.editCvHeaderViewOfAds}>
                         <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -24,7 +24,7 @@ export default class RecruiterAdsUpload extends RecruiterAdsUploadController {
                         <Image source={IMG_CONST.Centerlogo_img} style={styles.editCVHeaderCenterLogoOfAds} />
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFCF7'
     },
     headerImgSyleOfAds: {
-        height: Scale(122),
+        height: Scale(160),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),

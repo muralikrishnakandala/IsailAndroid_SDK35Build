@@ -24,16 +24,22 @@ export default class RecruiterSignupScreen extends RecruiterSignupScreenControll
     return (
       <SafeAreaView style={styles.safeAreaView}>
         <View style={styles.backbuttonView}>
-          <TouchableOpacity testID="btnGoBack" onPress={this.goBack}>
+          <TouchableOpacity testID="btnGoBack" onPress={this.goBack} style={{ width: "20%" }}>
             <Image
               source={IMG_CONST.BackButton_img}
               style={styles.backButoon}
             />
           </TouchableOpacity>
+          <View style={{ width: "60%", alignItems: "center", justifyContent: "center" }}>
           <Image
             source={IMG_CONST.Centerlogo_img}
             style={styles.centerlogoImg}
           />
+            </View>
+          <View style={{ width: "20%" }}>
+            <Text></Text>
+            </View>
+         
         </View>
       </SafeAreaView>
     );
@@ -264,11 +270,9 @@ const styles = StyleSheet.create({
   safeAreaView: {},
   backbuttonView: {
     flexDirection: "row",
-    width: Scale(220),
     alignItems: "center",
-    marginLeft: Scale(15),
-    justifyContent: "space-between",
-    marginTop: Scale(15),
+    justifyContent: "center",
+    marginHorizontal: Scale(20),
   },
   backButoon: {
     height: Scale(24),

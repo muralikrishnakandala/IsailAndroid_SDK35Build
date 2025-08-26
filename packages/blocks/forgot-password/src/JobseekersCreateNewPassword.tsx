@@ -10,7 +10,8 @@ import {
   ScrollView,
   TextInput,
   ActivityIndicator,
-  SafeAreaView
+  SafeAreaView,
+  KeyboardAvoidingView
 } from "react-native";
 import JobseekersCreateNewPasswordController from "./JobseekersCreateNewPasswordController";
 import Scale from "./../../../components/src/Scale";
@@ -22,13 +23,18 @@ export default class JobseekersCreateNewPassword extends JobseekersCreateNewPass
     return (
       <View style={styles.safeAreaViews}>
         <View style={styles.backViews}>
-          <TouchableOpacity onPress={this.backButton}>
+          <TouchableOpacity onPress={this.backButton} style = {{width:"20%"}}>
             <Image source={IMG_CONST.BackButton_img} style={styles.backImge} />
           </TouchableOpacity>
+          <View style = {{width:"60%", alignItems:"center", justifyContent:"center"}}>
           <Image
             source={IMG_CONST.Centerlogo_img}
             style={styles.centerlogoImge}
           />
+          </View>
+          <View style = {{width:"20%"}}>
+            <Text></Text>
+            </View>
         </View>
       </View>
     );
@@ -114,10 +120,16 @@ export default class JobseekersCreateNewPassword extends JobseekersCreateNewPass
     return (
       <SafeAreaView style={styles.container}>
         {this.renderHead()}
-        <ScrollView showsVerticalScrollIndicator={false}>
-          {this.renderLogin()}
-          {this.renderRegisterLogin()}
-        </ScrollView>
+        <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={this.isPlatformiOS() ? "padding" : undefined}
+          keyboardVerticalOffset={this.isPlatformiOS() ? 5 : 0}
+        >
+          <ScrollView showsVerticalScrollIndicator={false}>
+            {this.renderLogin()}
+            {this.renderRegisterLogin()}
+          </ScrollView>
+        </KeyboardAvoidingView>
       </SafeAreaView>
     );
     // Customizable Area Start
@@ -163,11 +175,9 @@ const styles = StyleSheet.create({
   },
   backViews: {
     flexDirection: "row",
-    width: Scale(210),
-    marginLeft: Scale(15),
     alignItems: "center",
-    justifyContent: "space-between",
-    marginTop: Scale(20)
+    justifyContent: "center",
+    marginHorizontal: Scale(20),
   },
   backImge: {
     height: Scale(24),

@@ -27,7 +27,7 @@ export default class ProfileScreen extends ProfileScreenController {
     }
 
     renderProfileImage = () => {
-        return this.state.profilePic?.url ? { uri: this.state.profilePic.url } : IMG_CONST.profilePic;
+        return this.state.profilePic ? { uri: this.state.profilePic } : IMG_CONST.profilePic;
     }
 
     renderHeader = () => {
@@ -36,7 +36,7 @@ export default class ProfileScreen extends ProfileScreenController {
                 <View style={styles.renderHeaderMain}>
                     <Image source={IMG_CONST.backgroundHeader} style={styles.backgroundHeaderCss} />
                     <Image source={IMG_CONST.iSail} style={styles.iSailImage} />
-                    <Image source={this.renderProfileImage()} style={this.state.profilePic?.url ? styles.profilePicImage : styles.noProfileUrl} />
+                    <Image source={this.renderProfileImage()} style={this.state.profilePic ? styles.profilePicImage : styles.noProfileUrl} />
                 </View>
             </>
         )
@@ -45,7 +45,7 @@ export default class ProfileScreen extends ProfileScreenController {
     listItems = () => {
         /* istanbul ignore next */
         return (
-            <View>
+            <View style = {{flex:1}}>
                 <Text style={{ fontSize: 26, fontWeight: '700', alignSelf: 'center', color: '#193441', marginTop: Scale(20) }}>{this.state.fullNameProfile}</Text>
                 <ScrollView style={{ marginTop: Scale(20) }} showsVerticalScrollIndicator={false}
                     bounces={false}
@@ -143,12 +143,12 @@ export default class ProfileScreen extends ProfileScreenController {
         // Merge Engine - render - Start
         return (
             <>
-                <SafeAreaView style={styles.SafeAreaView9}>
+                <View style={styles.SafeAreaView9}>
                     <ImageBackground source={IMG_CONST.backgroundImg} resizeMode="cover" style={styles.backgroundCss9}>
                         {this.renderHeader()}
                         {this.listItems()}
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -160,9 +160,9 @@ const styles = StyleSheet.create({
     SafeAreaView9: { flex: 1 },
     backgroundCss9: { flex: 1 },
     renderHeaderMain: { justifyContent: 'center' },
-    backgroundHeaderCss: { height: Scale(164), width: '100%' },
-    iSailImage: { height: Scale(32), width: Scale(70), alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(45) },
-    profilePicImage: { alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(87), height: Scale(90), width: Scale(90), borderRadius: Scale(50) },
+    backgroundHeaderCss: { height: Scale(200), width: '100%' },
+    iSailImage: { height: Scale(32), width: Scale(70), alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(60) },
+    profilePicImage: { alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(100), height: Scale(75), width: Scale(75), borderRadius: Scale(50) },
     noProfileUrl: { alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(80), height: Scale(125), width: Scale(125), borderRadius: Scale(50) },
     listItemsTouchable: { borderBottomWidth: 1, borderBottomColor: '#D1DBBD', backgroundColor: 'transparent', height: Scale(65), width: '88%', alignSelf: 'center', flexDirection: 'row', justifyContent: 'space-between' },
     activityIndicatorStyle: { marginLeft: Scale(40) }

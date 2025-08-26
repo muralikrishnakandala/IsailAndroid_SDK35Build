@@ -11,7 +11,7 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController {
     // Customizable Area Start
     renderHeadEditCv5 = () => {
         return (
-            <SafeAreaView>
+            <View>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.safeImgStyle} >
                     <View style={styles.safViewStyle}>
                         <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -20,7 +20,7 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController {
                         <Image source={IMG_CONST.Centerlogo_img} style={styles.centerLogoImgStyle} />
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -178,11 +178,13 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFCF7'
     },
     safeImgStyle: {
-        height: Scale(122),
+        height: Scale(160),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
-        justifyContent: 'center'
+        justifyContent: 'center',
+        paddingTop: Scale(30),
+        paddingBottom: Scale(20)
     },
     safViewStyle: {
         flexDirection: 'row',

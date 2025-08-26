@@ -28,16 +28,21 @@ export default class RecruiterChangePassword extends RecruiterChangePasswordCont
 
     renderHeading = () => {
         return (
-            <>
-                <View style={styles.renderHeadingMain}>
-                    <TouchableOpacity testID={"backButton"} style={{ top: Scale(4), position: 'absolute', zIndex: 999, justifyContent: 'center', marginTop: Scale(35), marginLeft: Scale(5) }} onPress={() => this.props.navigation.goBack()}>
-                        <Entypo name="chevron-small-left" size={Scale(34)} color="#FFFFFF" />
-                    </TouchableOpacity>
-                    <Image source={IMG_CONST.backgroundHeader} style={styles.backgroundHeaderCss1} />
-
-                    <Image source={IMG_CONST.iSail} style={styles.iSailImage} />
-                </View>
-            </>
+           <View style={styles.HeaderStyle}>
+                          <ImageBackground source={IMG_CONST.backgroundHeader} style={styles.headerImg} >
+                              <View style={styles.editcvheaderstyle}>
+                                  <TouchableOpacity testID='backButton' onPress={() => this.props.navigation.goBack()} style={{ width: "20%" }}>
+                                      <Image source={IMG_CONST.BackButton_img} style={styles.headerbackarrow} />
+                                  </TouchableOpacity>
+                                  <View style={{ width: "60%", alignItems: "center", alignContent: "center" }}>
+                                      <Image source={IMG_CONST.Centerlogo_img} style={styles.editcvheadercenterlogo} />
+                                  </View>
+                                  <View style={{ width: "20%" }}>
+                                      <Text></Text>
+                                  </View>
+                              </View>
+                          </ImageBackground>
+                      </View>
         )
     }
 
@@ -142,7 +147,7 @@ export default class RecruiterChangePassword extends RecruiterChangePasswordCont
         // Merge Engine - render - Start
         return (
             <>
-                <SafeAreaView style={styles.SafeAreaView}>
+                <View style={styles.SafeAreaView}>
                     <ImageBackground source={IMG_CONST.backgroundImg} resizeMode="cover" style={styles.backgroundCss}>
                         {this.renderHeading()}
                         <KeyboardAvoidingView
@@ -156,7 +161,7 @@ export default class RecruiterChangePassword extends RecruiterChangePasswordCont
                             {this.popUpModel1()}
                         </ScrollView></KeyboardAvoidingView>
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -196,5 +201,35 @@ const styles = StyleSheet.create({
         color: 'red',
         marginTop: Scale(9)
     },
+     headerImg: {
+            height: Scale(150),
+            width: "100%",
+            borderBottomLeftRadius: Scale(24),
+            borderBottomRightRadius: Scale(24),
+            justifyContent: "center",
+            paddingTop: Scale(60),
+        },
+        editcvheaderstyle: {
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginTop: Scale(-30),
+            marginHorizontal: Scale(20),
+            paddingHorizontal: Scale(14),
+            borderBottomLeftRadius: Scale(24),
+            borderBottomRightRadius: Scale(24),
+        },
+        headerbackarrow: {
+            height: Scale(24),
+            width: Scale(24),
+            tintColor: '#FCFFF5',
+            resizeMode: 'contain'
+        },
+        editcvheadercenterlogo: {
+            height: Scale(32),
+            width: Scale(70)
+        },
+        HeaderStyle: { marginBottom: Scale(-25) },
+    
 })
 // Customizable Area End

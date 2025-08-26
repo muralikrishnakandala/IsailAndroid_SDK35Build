@@ -23,7 +23,7 @@ export default class RecruiterCandidate extends RecruiterCandidateController {
   // Customizable Area Start
   renderHead = () => {
     return (
-      <SafeAreaView style={styles.safeareaview}>
+      <View style={styles.safeareaview}>
         <ImageBackground source={IMG_CONST.image_head} style={styles.safeimage}>
           <View style={styles.safeView}>
             <TouchableOpacity
@@ -55,7 +55,7 @@ export default class RecruiterCandidate extends RecruiterCandidateController {
             </TouchableOpacity>
           </View>
         </ImageBackground>
-      </SafeAreaView>
+      </View>
     );
   };
 
@@ -345,7 +345,7 @@ export default class RecruiterCandidate extends RecruiterCandidateController {
         <View style={styles.stcwMainView}>
             <Text style={styles.sectionTitle}>STCW</Text>
             {
-              this.state.STCWCertificates.map((pdfFileData) => {
+              this.state.STCWCertificates?.map((pdfFileData) => {
                 /*istanbul ignore next*/
                 return (
                   <View>
@@ -389,9 +389,9 @@ export default class RecruiterCandidate extends RecruiterCandidateController {
     return (
       <View style={styles.stcwMainView}>
         <Text style={styles.sectionTitle}>Training Certificate</Text>
-        {trainingCertificate.map((certificate, index) => (
+        {trainingCertificate?.map((certificate, index) => (
           <View key={index}>
-            {certificate.data.map((file:any, fileIndex:number) => (
+            {certificate?.data?.map((file:any, fileIndex:number) => (
               <View key={fileIndex}>
                 <View style={styles.fileViewBox}>
                   <View style={styles.PDFView}>
@@ -508,11 +508,12 @@ const styles = StyleSheet.create({
   },
   safeareaview: {},
   safeimage: {
-    height: Scale(150),
+    height: Scale(140),
     width: "100%",
     borderBottomLeftRadius: Scale(20),
     borderBottomRightRadius: Scale(20),
     justifyContent: "center",
+    paddingTop: Scale(40),
   },
   safeView: {
     flexDirection: "row",

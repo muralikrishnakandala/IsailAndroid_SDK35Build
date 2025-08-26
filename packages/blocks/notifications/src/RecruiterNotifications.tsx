@@ -16,7 +16,7 @@ export default class RecruiterNotifications extends RecruiterNotificationsContro
 
     RecruiterNotificationHead = () => {
         return (
-            <SafeAreaView style={styles.RecruiterNotificationsafeareaview}>
+            <View style={styles.RecruiterNotificationsafeareaview}>
                 <ImageBackground source={IMG_CONST.image_head} style={styles.RecruiterNotificationsafeimage} >
                     <View style={styles.safeViewRecruiterNotification}>
                         <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -26,7 +26,7 @@ export default class RecruiterNotifications extends RecruiterNotificationsContro
                         <TouchableOpacity></TouchableOpacity>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
     
@@ -112,7 +112,8 @@ const styles = StyleSheet.create({
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
         justifyContent: 'center',
-        alignSelf: 'flex-end'
+        alignSelf: 'flex-end',
+        paddingTop: Scale(30),
     },
     safeViewRecruiterNotification: {
         flexDirection: 'row',

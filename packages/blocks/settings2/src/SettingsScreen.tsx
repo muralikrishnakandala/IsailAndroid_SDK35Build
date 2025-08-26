@@ -33,11 +33,17 @@ export default class SettingsScreen extends SettingsScreenController {
             <>
                 <View style={styles.HeaderOfSettingMain}>
                     <ImageBackground source={IMG_CONST.backgroundHeader} style={styles.backgroundHeaderCss}>
-                        <TouchableOpacity style={{ top: Scale(4), right: Scale(15) }} testID={"btnGoSetting"} onPress={() => this.props.navigation.goBack()}>
-                            <Entypo name="chevron-small-left" size={Scale(34)} color="#FFFFFF" />
-                        </TouchableOpacity>
-                        <Text style={{ fontSize: Scale(24), fontWeight: "700", color: '#FCFFF5', right: Scale(15) }}>Settings</Text>
-                        <Text></Text>
+                        <View style={styles.editcvheaderstyle}>
+                            <TouchableOpacity style={{ width:"20%"}} testID={"btnGoSetting"} onPress={() => this.props.navigation.goBack()}>
+                                <Entypo name="chevron-small-left" size={Scale(34)} color="#FFFFFF" />
+                            </TouchableOpacity>
+                            <View style = {{ width: "60%", alignItems: "center", alignContent: "center" }}>
+                            <Text style={{ fontSize: Scale(24), fontWeight: "700", color: '#FCFFF5' }}>Settings</Text>
+                            </View>
+                            <View style = {{width:"20%"}}>
+                            <Text></Text>
+                            </View>
+                        </View>
                     </ImageBackground>
                 </View>
             </>
@@ -104,12 +110,12 @@ export default class SettingsScreen extends SettingsScreenController {
         // Merge Engine - render - Start
         return (
             <>
-                <SafeAreaView style={styles.SafeAreaView1}>
+                <View style={styles.SafeAreaView1}>
                     <ImageBackground source={IMG_CONST.backgroundImg} resizeMode="cover" style={styles.backgroundCss1}>
                         {this.HeaderOfSetting()}
                         {this.listItems()}
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -125,7 +131,18 @@ const styles = StyleSheet.create({
         height: Scale(120), width: '100%',
         flexDirection: 'row',
         justifyContent: 'space-around',
-        alignItems: 'center'
+        alignItems: 'center',
+        paddingTop: Scale(60)
+    },
+    editcvheaderstyle: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        marginTop: Scale(-30),
+        marginHorizontal: Scale(20),
+        paddingHorizontal: Scale(14),
+        borderBottomLeftRadius: Scale(24),
+        borderBottomRightRadius: Scale(24),
     },
     listItemsTouchable: {
         borderBottomWidth: 1, borderBottomColor: '#D1DBBD',

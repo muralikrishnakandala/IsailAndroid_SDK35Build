@@ -15,9 +15,11 @@ export default StyleSheet.create({
         shadowRadius: 13.97,
 
         elevation: 15,
-        height: scale(60),
-        borderTopLeftRadius:18,
-        borderTopRightRadius:18
+        height: scale(86),
+        borderTopLeftRadius:22,
+        borderTopRightRadius:22,
+        paddingTop:scale(10),
+        paddingHorizontal:scale(14)
 
     },
 

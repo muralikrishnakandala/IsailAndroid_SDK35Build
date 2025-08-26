@@ -5,6 +5,8 @@ import { IBlock } from '../../../framework/src/IBlock';
 import { runEngine } from '../../../framework/src/RunEngine';
 import { Message } from '../../../framework/src/Message';
 import { Block } from '../../../framework/src/Block';
+import { removeStorageData } from '../Utilities';
+import { resetToLogin } from './../../../mobile/NavigationService';
 
 let config = require('../config')
 
@@ -61,25 +63,30 @@ export default class RestApiClientBlock<Entity> extends Block {
     );
 
     try {
-      let response:Response = new Response();
+      let response: Response = new Response();
       if (headers && body) {
-          response = await fetch(fullURL, {
+        response = await fetch(fullURL, {
           method: method.toUpperCase(),
           headers: headers.length ? JSON.parse(headers) : headers,
           body: body,
         });
       } else if (headers) {
-          response = await fetch(fullURL, {
+        response = await fetch(fullURL, {
           method: method.toUpperCase(),
           headers: headers.length ? JSON.parse(headers) : headers,
         });
       } else {
         response = await fetch(fullURL, {
-        method: method.toUpperCase()
-      });
-    }
+          method: method.toUpperCase()
+        });
+      }
 
       let responseJson = await response.json();
+      if (response.status === 401) {
+        removeStorageData("authToken");
+        resetToLogin();
+        return;
+      }
 
       //setting Response
       apiResponseMessage.addData(

@@ -13,7 +13,7 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController {
     /* istanbul ignore next */
     renderHeadEditCv6 = () => {
         return (
-            <SafeAreaView>
+            <View>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.headerStyle} >
                     <View style={styles.safeStyle}>
                         <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -22,7 +22,7 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController {
                         <Image source={IMG_CONST.Centerlogo_img} style={styles.headCenterImage} />
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -75,24 +75,25 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController {
                          {errors.vessel_name !== "" && <Text style={styles.errorTxt}>{errors.vessel_name}</Text>}
                         <Text style={styles.label}>Vessel Type</Text>
                         <Dropdown
-                            // style={styles.dropdownEditCV}
-                            placeholderStyle={styles.placeholderStyleEditCV}
-                            selectedTextStyle={styles.selectedTextStyleEditCV}
-                            inputSearchStyle={styles.inputSearchStyleEditCV}
-                            iconStyle={styles.iconStyleEditCV}
-                            containerStyle={{ padding: Scale(15),position:'absolute',top:Scale(140),width:'90%' }}
+                            style={styles.dropdownEditCV4}
+                            placeholderStyle={styles.placeholderStyleEditCV4}
+                            selectedTextStyle={styles.selectedTextStyleEditCV4}
+                            inputSearchStyle={styles.inputSearchStyleEditCV4}
+                            iconStyle={styles.iconStyleEditCV4}
+                            containerStyle={{ padding: Scale(15), width: '90%' }}
                             itemContainerStyle={{ padding: Scale(6) }}
                             search
                             maxHeight={300}
                             labelField="label"
                             valueField="value"
+                            dropdownPosition={'bottom'}
                             placeholder="Select item"
                             searchPlaceholder="Search..."
-                            value={workExp.vessel_type}
+                            value={workExp.vessel_type_value}
                             // placeholder='Enter Vessel type'
                             // placeholderTextColor='#7B898D'
                             onChangeText={(text) => this.updateWorkExperienceField(index, 'vessel_type', text)}
-                            style={styles.txtInput}
+                            // style={styles.txtInput}
                             data={this.state.vesselList}
                             onChange={(item) => {
                                 this.updateWorkExperienceField(index, 'vessel_type', item.value)
@@ -252,12 +253,13 @@ const styles = StyleSheet.create({
         top: Scale(7)
     },
     headerStyle: {
-        height: Scale(122),
+        height: Scale(160),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
         justifyContent: 'center',
-        marginBottom:Scale(-30)
+        paddingTop: Scale(30),
+        paddingBottom: Scale(20)
     },
     safeStyle: {
         flexDirection: 'row',
@@ -343,6 +345,30 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         borderBottomWidth: 1,
         borderColor: '#193441',
+    },
+    dropdownEditCV4: {
+        marginTop: Scale(5),
+        height: Scale(40),
+        width: Scale(380),
+        alignSelf: 'center',
+        borderBottomColor: '#193441',
+        borderBottomWidth: Scale(1),
+        paddingHorizontal: Scale(4)
+    },
+    placeholderStyleEditCV4: {
+        fontSize: Scale(14.5),
+        color: "#7B898D",
+    },
+    selectedTextStyleEditCV4: {
+        fontSize: Scale(14),
+    },
+    inputSearchStyleEditCV4: {
+        height: 40,
+        fontSize: Scale(15),
+    },
+    iconStyleEditCV4: {
+        width: 20,
+        height: 20,
     },
     dateInputLabel: {
         fontSize: Scale(14),

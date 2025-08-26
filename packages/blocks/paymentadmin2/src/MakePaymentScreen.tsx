@@ -9,7 +9,7 @@ export default class MakePaymentScreen extends MakePaymentScreenController {
     // Customizable Area Start
     renderHead = () => {
         return (
-            <SafeAreaView style={styles.safeAreaView}>
+            <View style={styles.safeAreaView}>
                 <ImageBackground source={IMG_CONST.SAFE_IMG} style={styles.safeImg} >
                     <View style={styles.safView}>
                         <TouchableOpacity testID='btnGoBack'
@@ -19,7 +19,7 @@ export default class MakePaymentScreen extends MakePaymentScreenController {
                         <Image source={IMG_CONST.CENTERLOGO_IMG} style={styles.centerLogoImg} />
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -109,11 +109,13 @@ const styles = StyleSheet.create({
         marginBottom:Scale(-30)
     },
     safeImg: {
-        height: Scale(122),
+        height: Scale(160),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
         justifyContent: 'center',
+        paddingTop: Scale(30),
+        paddingBottom: Scale(20)
     },
     safView: {
         flexDirection: 'row',

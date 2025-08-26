@@ -257,6 +257,7 @@ export default class JobListingScreenController extends BlockComponent<
     }
 
     JobseekerGetAdvertisementFailCallBack = async (error: any) => {
+        Alert.alert(error?.errors);
 
     }
     // Customizable Area End

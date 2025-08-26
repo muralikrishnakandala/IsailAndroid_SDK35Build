@@ -11,7 +11,7 @@ export default class CardDetailsScreen extends CardDetailsScreenController {
     // Customizable Area Start
     renderHead = () => {
         return (
-            <SafeAreaView style={styles.hearderSafeArea}>
+            <View style={styles.hearderSafeArea}>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.cardDeatilsHeaderImg} >
                     <View style={styles.cardDeatilsHeaderSafeView}>
                         <TouchableOpacity testID='btnGoBack'
@@ -21,7 +21,7 @@ export default class CardDetailsScreen extends CardDetailsScreenController {
                         <Text style={styles.cardDeatilsHeaderText}>Card Details</Text>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
     /* istanbul ignore next */
@@ -115,11 +115,13 @@ const styles = StyleSheet.create({
         marginLeft: Scale(105)
     },
     cardDeatilsHeaderImg: {
-        height: Scale(122),
+        height: Scale(160),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
-        justifyContent: 'center'
+        justifyContent: 'center',
+        paddingTop:Scale(30),
+        paddingBottom:Scale(20)
     },
     cardDeatilsHeaderSafeView: {
         flexDirection: 'row',

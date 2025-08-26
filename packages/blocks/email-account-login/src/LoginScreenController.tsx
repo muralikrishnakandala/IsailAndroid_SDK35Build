@@ -11,6 +11,7 @@ import {
 } from "../../../framework/src/Utilities";
 import messaging from "@react-native-firebase/messaging";
 import { CommonActions } from "@react-navigation/native";
+import { removeStorageData } from "../../../framework/src/Utilities";
 // Customizable Area End
 
 export const configJSON = require("./config");
@@ -60,6 +61,7 @@ export default class LoginScreenController extends BlockComponent<
   // Customizable Area Start
   loginApiCallId: any;
   deviceTokenApiCallId: any;
+  _unsubscribeFocus:any;
   // Customizable Area End
 
   constructor(props: Props) {
@@ -101,6 +103,7 @@ export default class LoginScreenController extends BlockComponent<
   /* istanbul ignore next */
   async componentDidMount() {
     // Customizable Area Start
+    removeStorageData("CVData");
     this.requestUserPermission();
     this.notificationListner();
     setTimeout(() => {
@@ -109,9 +112,35 @@ export default class LoginScreenController extends BlockComponent<
     setTimeout(() => {
       this.setState({ isButton: true })
     }, 6000);
+    this._unsubscribeFocus = this.props.navigation.addListener("focus", () => {
+      this.setState({ isButton: false,
+        isYummy: false,
+        timeout: configJSON.timeout,
+        email: "",
+        password: "",
+        isVisible: true,
+        visible: false,
+        mailerror: false,
+        creatPassworderror: false,
+        emailId: "",
+        pasword: "",
+        isValidEmail: true,
+        passwordError: "",
+        isLoading: false,
+        deviceToken: '',
+        token: '',
+        blankPassword:false,
+        passwordBlankString:""})
+    });
 
     console.log(this.props, "propssssssssssss")
     // Customizable Area End
+  }
+
+  async componentWillUnmount(): Promise<void> {
+    if (this._unsubscribeFocus) {
+      this._unsubscribeFocus(); 
+    }
   }
 
   visibleButton = () => {
@@ -313,6 +342,7 @@ export default class LoginScreenController extends BlockComponent<
     this.props.navigation.goBack()
   }
   signup1 = () => {
+    removeStorageData("CVData");
     if (this.props.route?.params?.type === 'oppurtunity') {
       this.props.navigation.navigate("SignupScreen")
     } else {

@@ -224,7 +224,7 @@ export default class ProfileScreenController extends BlockComponent<
         const firstName = responce.first_name
         const lastName = responce.last_name
         const profilePic = responce.profile_pic
-        this.setState({ fullNameProfile: firstName + " " + lastName, profilePic })
+        this.setState({ fullNameProfile: firstName + " " + lastName, profilePic:profilePic })
     }
 
     /* istanbul ignore next */
@@ -234,16 +234,42 @@ export default class ProfileScreenController extends BlockComponent<
 
     getCVLinkSuccessCallBack = (responseJson: any) => {
         if(responseJson.personalise_cv){
-            const CvNameSplitFullUrl = responseJson.personalise_cv
-            const fileNamePart = CvNameSplitFullUrl.split('/').pop();
-            this.setState({downloadCvName:fileNamePart})
+            // const CvNameSplitFullUrl = responseJson.personalise_cv
+            // console.log(responseJson,"response========>")
+            // const fileNamePart = responseJson.cv_url.split('/').pop();
+            // console.log(fileNamePart,"fileNamePart========>")
+            // this.setState({downloadCvName:fileNamePart})
     
-            const url = responseJson.personalise_cv
-            this.downloadPdfFileUrl(url)
+            // const url = responseJson.cv_url
+            // this.downloadPdfFileUrl(url)
+            const { personalise_cv, cv_url } = responseJson;
+            console.log(responseJson, "response ========>");
+            const getFilenameFromUrl = (url) => {
+                try {
+                    const urlObj = new URL(url);
+                    const filenameParam = urlObj.searchParams.get('filename') ||
+                        urlObj.searchParams.get('filename*');
+
+                    if (filenameParam) {
+                        return filenameParam
+                            .replace(/^["']|["']$/g, '')
+                            .replace(/^UTF-8''/i, '');
+                    }
+
+                    return urlObj.pathname.split('/').pop();
+                } catch (e) {
+                    return cv_url.split('/').pop().split('?')[0];
+                }
+            };
+
+            const fileName = getFilenameFromUrl(cv_url);
+            console.log(fileName, "fileName ========>");
+
+            this.setState({ downloadCvName: fileName });
+            this.downloadPdfFileUrl(cv_url);
         }
     }
     downloadPdfFileUrl=(url:string)=>{
-console.log("downloadurl",url)
     url && Linking.openURL(url);
     this.setState({cvloader:false})
 

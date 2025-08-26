@@ -5,6 +5,8 @@ import { BlockComponent } from "../../../framework/src/BlockComponent";
 import { runEngine } from "../../../framework/src/RunEngine";
 
 // Customizable Area Start
+import { BackHandler } from "react-native";
+import { removeStorageData } from "../../../framework/src/Utilities";
 // Customizable Area End
 export const configJSON = require("./config.js");
 export interface Props {
@@ -34,6 +36,7 @@ export default class OnboardingScreenController extends BlockComponent<
   SS
 > {
   // Customizable Area Start
+  backHandler:any;
   // Customizable Area End
   constructor(props: Props) {
     super(props);
@@ -58,10 +61,21 @@ export default class OnboardingScreenController extends BlockComponent<
   }
   async componentDidMount() {
     // Customizable Area Start
+    removeStorageData("CVData");
     this.setState({ jobType: "oppurtunity" });
     setTimeout(() => { }, this.state.timeout);
+    this.backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      this.handleBackPress
+    );
     // Customizable Area End
   }
+  async componentWillUnmount(): Promise<void> {
+    this.backHandler.remove();
+  }
+  handleBackPress = () => {
+      return true; 
+  };
   // Customizable Area Start
   chooseOpportunity = () => {
     this.setState({

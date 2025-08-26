@@ -27,7 +27,7 @@ export default class RecentJobsScreen extends RecentJobsScreenController {
     /* istanbul ignore next */
     renderRecentJobHeader = () => {
         return (
-            <SafeAreaView>
+            <View>
                 <ImageBackground source={IMG_CONST.image_head} style={styles.safeRecentJobImage} >
                     <View style={styles.safeRecentJobView}>
                         <TouchableOpacity testID='btnFeatureJobGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -37,7 +37,7 @@ export default class RecentJobsScreen extends RecentJobsScreenController {
                         <TouchableOpacity></TouchableOpacity>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+            </View>
         )
     }
 
@@ -229,13 +229,13 @@ export default class RecentJobsScreen extends RecentJobsScreenController {
 
         return (
             <>
-                <SafeAreaView style={{ flex: 1, backgroundColor: '#F7F4ED', }}>
+                <View style={{ flex: 1, backgroundColor: '#F7F4ED', }}>
                     <ImageBackground source={require('../assets/Background.png')} resizeMode="cover" style={{ flex: 1 }}>
                         {this.renderRecentJobHeader()}
                         {this.recentJobSearchComponent()}
                         {this.recentJobsComponent()}
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -251,6 +251,7 @@ const styles = StyleSheet.create({
         borderBottomRightRadius: Scale(20),
         justifyContent: 'center',
         alignSelf: 'flex-end',
+        paddingTop: Scale(30),
     },
     safeRecentJobView: {
         flexDirection: 'row',

@@ -15,7 +15,7 @@ export default class SignupYourPlanScreen extends SignupYourPlanScreenController
   // Customizable Area Start
   renderHead = () => {
     return (
-      <SafeAreaView style={styles.headerview}>
+      <View style={styles.headerview}>
         <ImageBackground source={IMG_CONST.Safearea_img} style={styles.headerimage} >
           <View style={styles.safe_view}>
             <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -24,7 +24,7 @@ export default class SignupYourPlanScreen extends SignupYourPlanScreenController
             <Image source={IMG_CONST.Centerlogo_img} style={styles.headerlogo} />
           </View>
         </ImageBackground>
-      </SafeAreaView>
+      </View>
     )
   }
 
@@ -134,11 +134,13 @@ const styles = StyleSheet.create({
     position:'absolute', height: Scale(122),width:'100%'
   },
   headerimage: {
-    height: Scale(122),
+    height: Scale(160),
     width: "100%",
     borderBottomLeftRadius: Scale(20),
     borderBottomRightRadius: Scale(20),
-    justifyContent: 'center'
+    justifyContent: 'center',
+    paddingTop: Scale(30),
+    paddingBottom: Scale(20)
   },
   safe_view: {
     flexDirection: 'row',

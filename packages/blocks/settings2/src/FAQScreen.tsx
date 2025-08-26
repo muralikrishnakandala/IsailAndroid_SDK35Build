@@ -27,14 +27,17 @@ export default class FAQScreen extends FAQScreenController {
                     <ImageBackground source={IMG_CONST.backgroundHeader} style={styles.headerFAQImgBack} >
                         <View style={styles.headerfaqContainer}>
                             <TouchableOpacity
-                                style={{ top: Scale(4), right: Scale(15), }}
+                                style={{ width:"20%" }}
                                 testID="btnTermConditionGoBack"
                                 onPress={() => this.props.navigation.goBack()}
                             >
                                 <Entypo name="chevron-small-left" size={Scale(34)} color="#FFFFFF" />
                             </TouchableOpacity>
+                            <View style={{ width: "60%", alignItems: 'center', justifyContent: 'center' }}>
                             <Text style={styles.hearderFAQTitle}>FAQs</Text>
-                            <TouchableOpacity></TouchableOpacity>
+                            </View>
+                            <View style={{ width: "20%" }}><Text></Text></View>
+                            {/* <TouchableOpacity></TouchableOpacity> */}
                         </View>
                     </ImageBackground>
                 </View>
@@ -68,12 +71,13 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFCF7'
     },
     headerFAQImgBack: {
-        height: Scale(130),marginBottom:Scale(-45),
+        height: Scale(130),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
         justifyContent: 'center',
         alignSelf: 'flex-end',
+        paddingTop: Scale(30),
     },
     headerfaqContainer: {
         flexDirection: 'row',
@@ -82,6 +86,6 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         marginHorizontal: Scale(20),
     },
-    hearderFAQTitle: { fontSize: Scale(24), fontWeight: '700', color: '#FCFFF5', right: 20,top:2 },
+    hearderFAQTitle: { fontSize: Scale(24), fontWeight: '700', color: '#FCFFF5' },
 })
 // Customizable Area End

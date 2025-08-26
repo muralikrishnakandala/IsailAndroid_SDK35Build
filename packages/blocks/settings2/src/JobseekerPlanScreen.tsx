@@ -15,7 +15,7 @@ export default class JobseekerPlanScreen extends JobseekerPlanScreenController {
 
   renderHeadRecPlan = () => {
     return (
-      <SafeAreaView style={styles.headerviewContainer}>
+      <View style={styles.headerviewContainer}>
         <ImageBackground source={IMG_CONST.Safearea_img} style={styles.headerimageContainer} >
           <View style={styles.safe_viewContainer}>
             <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()}>
@@ -26,7 +26,7 @@ export default class JobseekerPlanScreen extends JobseekerPlanScreenController {
             </View>
           </View>
         </ImageBackground>
-      </SafeAreaView>
+      </View>
     )
   }
 
@@ -80,7 +80,7 @@ export default class JobseekerPlanScreen extends JobseekerPlanScreenController {
     const { subscriptions } = this.state
     /* istanbul ignore next */
     return (
-      <View style={{marginTop:Platform.OS ==='android' ? Scale(30):Scale(52)}}>
+      <View style={{marginTop:Scale(30)}}>
         <Text style={{...styles.selecttextContainer,}}>Select your plans</Text>
 
         <Carousel
@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
     flex: 1
   },
   headerimageContainer: {
-    height: Scale(122),
+    height: Scale(160),
     width: "100%",
     borderBottomLeftRadius: Scale(20),
     borderBottomRightRadius: Scale(20),

@@ -11,16 +11,21 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController3 {
     // Customizable Area Start
     renderTopView = () => {
         return (
-            <SafeAreaView>
+            <View style={styles.jobSeekerCVSafeareaview}>
                 <ImageBackground source={IMG_CONST.Safearea_img} style={styles.headBgImg} >
                     <View style={styles.headViewStyle}>
-                        <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
+                        <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()}  style = {{width:"20%"}} >
                             <Image source={IMG_CONST.BackButton_img} style={styles.backIcon} />
                         </TouchableOpacity>
+                        <View style = {{width:"60%", alignItems:"center",alignContent:"center"}}>
                         <Image source={IMG_CONST.Centerlogo_img} style={styles.centerLogo} />
+                        </View>
+                        <View style = {{width:"20%"}}>
+                            <Text></Text>
+                        </View>
                     </View>
                 </ImageBackground>
-            </SafeAreaView>
+             </View>
         )
     }
 
@@ -190,135 +195,146 @@ export default class SignupEditCvScreen extends SignupEditCvScreenController3 {
 }
 // Customizable Area Start
 const styles = StyleSheet.create({
-    scrollviewStyle :{marginTop:Scale(-30),paddingTop:Scale(20)},
-    keyboardContainer:{ flex: 1 },
-    container: {
-        flex: 1,
-        backgroundColor: '#FFFCF7'
-    },
-    headBgImg: {
-        height: Scale(122),
-        width: "100%",
-        borderBottomLeftRadius: Scale(20),
-        borderBottomRightRadius: Scale(20),
-        justifyContent: 'center'
-    },
-    headViewStyle: {
-        flexDirection: 'row',
-        width: Scale(220),
-        marginLeft: Scale(15),
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginTop: Scale(-20)
-    },
-    backIcon: {
-        height: Scale(24),
-        width: Scale(24),
-        tintColor: '#FCFFF5',
-        resizeMode: 'contain'
-    },
-    centerLogo: {
-        height: Scale(32),
-        width: Scale(70)
-    },
-    inputLabelTxt: {
-        fontSize: Scale(14),
-        fontWeight: '700',
-        marginLeft: Scale(20),
-        marginTop: Scale(30),
-        lineHeight: Scale(19.07),
-        color: '#193441'
-    },
-    addAnotherView: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginTop: Scale(18),
-    },
-    dateView: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingVertical: Scale(12)
-    },
-    addImgStyle: {
-        height: Scale(20),
-        width: Scale(20),
-        borderRadius: Scale(12),
-        borderWidth: 1,
-        marginLeft: Scale(20),
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: 'black'
-    },
-    errorTxt: {
-        fontSize: Scale(12),
-        color: 'red',
-        marginHorizontal: Scale(20),
-        marginTop: Scale(2)
-    },
-    pluseLogoImg: {
-        height: Scale(17),
-        width: Scale(17)
-    },
-    addAnotherTxt: {
-        fontSize: Scale(12),
-        fontWeight: '700',
-        marginLeft: Scale(20),
-        color: '#193441'
-    },
-    saveView: {
-        flex: 1,
-        justifyContent: 'flex-end',
-        marginBottom: Scale(40)
-    },
-    saveBtn: {
-        width: '90%',
-        height: Scale(55),
-        backgroundColor: '#3E606F',
-        borderRadius: Scale(12),
-        alignSelf: 'center',
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginTop: Scale(45)
-    },
-    saveTxt: {
-        fontSize: Scale(18),
-        fontWeight: '400',
-        color: '#fff'
-    },
-    editCV3TextInput: { marginHorizontal: Scale(20), borderBottomColor: '#193441', borderBottomWidth: Scale(1), paddingVertical: Scale(6) },
-    dateEntryView: {
-        height: Scale(95),
-        width: '90%',
-        alignSelf: 'center',
-        borderBottomWidth: 1,
-        borderColor: '#193441',
-    },
-    dateEntryLabel: {
-        fontSize: Scale(14),
-        fontWeight: '700',
-        marginTop: Scale(30),
-        lineHeight: Scale(19.07),
-        color: '#193441'
-    },
-    calenderImg: {
-        height: Scale(20),
-        width: Scale(20),
-        marginRight: Scale(6)
-    },
-    editCVTitle3: { fontSize: Scale(18), fontWeight: '700', color: '#193441' },
-    selectDate: { padding: Scale(-8),color: "#193441" },
-    editcvText3: {
-        fontSize: Scale(32),
-        fontWeight: '700',
-        lineHeight: Scale(42.66),
-        marginLeft: Scale(20),
-        color: '#193441'
-    },
-    editCVRow: {
-        marginHorizontal: Scale(20), 
-        marginTop: Scale(20),
-        flexDirection: 'row',
-        alignItems: 'center'
-    }
-})
+  scrollviewStyle: { marginTop: Scale(-30), paddingTop: Scale(20) },
+  keyboardContainer: { flex: 1 },
+  container: {
+    flex: 1,
+    backgroundColor: "#FFFCF7",
+  },
+  jobSeekerCVSafeareaview: { marginBottom: Scale(-25) },
+  headBgImg: {
+    height: Scale(170),
+    width: "100%",
+    borderBottomLeftRadius: Scale(24),
+    borderBottomRightRadius: Scale(24),
+    justifyContent: "center",
+    paddingTop: Scale(40),
+    paddingBottom: Scale(24),
+  },
+  headViewStyle: {
+    flexDirection: "row",
+    height: "100%",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: Scale(-30),
+    marginHorizontal: Scale(20),
+    paddingHorizontal: Scale(14),
+    borderBottomLeftRadius: Scale(24),
+    borderBottomRightRadius: Scale(24),
+  },
+  backIcon: {
+    height: Scale(24),
+    width: Scale(24),
+    tintColor: "#FCFFF5",
+    resizeMode: "contain",
+  },
+  centerLogo: {
+    height: Scale(32),
+    width: Scale(70),
+  },
+  inputLabelTxt: {
+    fontSize: Scale(14),
+    fontWeight: "700",
+    marginLeft: Scale(20),
+    marginTop: Scale(30),
+    lineHeight: Scale(19.07),
+    color: "#193441",
+  },
+  addAnotherView: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: Scale(18),
+  },
+  dateView: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: Scale(12),
+  },
+  addImgStyle: {
+    height: Scale(20),
+    width: Scale(20),
+    borderRadius: Scale(12),
+    borderWidth: 1,
+    marginLeft: Scale(20),
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "black",
+  },
+  errorTxt: {
+    fontSize: Scale(12),
+    color: "red",
+    marginHorizontal: Scale(20),
+    marginTop: Scale(2),
+  },
+  pluseLogoImg: {
+    height: Scale(17),
+    width: Scale(17),
+  },
+  addAnotherTxt: {
+    fontSize: Scale(12),
+    fontWeight: "700",
+    marginLeft: Scale(20),
+    color: "#193441",
+  },
+  saveView: {
+    flex: 1,
+    justifyContent: "flex-end",
+    marginBottom: Scale(40),
+  },
+  saveBtn: {
+    width: "90%",
+    height: Scale(55),
+    backgroundColor: "#3E606F",
+    borderRadius: Scale(12),
+    alignSelf: "center",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: Scale(45),
+  },
+  saveTxt: {
+    fontSize: Scale(18),
+    fontWeight: "400",
+    color: "#fff",
+  },
+  editCV3TextInput: {
+    marginHorizontal: Scale(20),
+    borderBottomColor: "#193441",
+    borderBottomWidth: Scale(1),
+    paddingVertical: Scale(6),
+  },
+  dateEntryView: {
+    height: Scale(95),
+    width: "90%",
+    alignSelf: "center",
+    borderBottomWidth: 1,
+    borderColor: "#193441",
+  },
+  dateEntryLabel: {
+    fontSize: Scale(14),
+    fontWeight: "700",
+    marginTop: Scale(30),
+    lineHeight: Scale(19.07),
+    color: "#193441",
+  },
+  calenderImg: {
+    height: Scale(20),
+    width: Scale(20),
+    marginRight: Scale(6),
+  },
+  editCVTitle3: { fontSize: Scale(18), fontWeight: "700", color: "#193441" },
+  selectDate: { padding: Scale(-8), color: "#193441" },
+  editcvText3: {
+    fontSize: Scale(32),
+    fontWeight: "700",
+    lineHeight: Scale(42.66),
+    marginLeft: Scale(20),
+    color: "#193441",
+  },
+  editCVRow: {
+    marginHorizontal: Scale(20),
+    marginTop: Scale(20),
+    flexDirection: "row",
+    alignItems: "center",
+  },
+});
 // Customizable Area Start

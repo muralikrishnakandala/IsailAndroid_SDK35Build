@@ -30,10 +30,10 @@ export default class EditProfile extends EditProfileController {
     // Customizable Area Start
     renderRecEditImageProfile = () => {
         /* istanbul ignore next */
-        if (this.state.profileImg?.url) {
-          return { uri: this.state.profileImg.url };
-        } else if (this.state.profileImg?.uri) {
-          return { uri: this.state.profileImg.uri };
+        if (this.state.profileImg?.uri) {
+          return { uri: this.state.profileImg?.uri };
+        } else if (this.state.profileImg) {
+          return { uri: this.state.profileImg };
         } else {
           return IMG_CONST.profilePic;
         }
@@ -44,17 +44,21 @@ export default class EditProfile extends EditProfileController {
         return (
             <View style={styles.renderHeaderMain}>
                 <ImageBackground source={IMG_CONST.backgroundHeader} style={styles.backgroundHeaderCss}>
-                    <View style={{ height: Scale(100), width: '90%', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'center', top: Scale(10) }}>
-                        <TouchableOpacity style={{ top: Scale(4), right: Scale(15) }} testID={"btnGoAbout"} onPress={() => this.props.navigation.goBack()}>
+                    <View style={{ height: Scale(100), width: '90%', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'center', paddingTop:Scale(50), marginBottom:Scale(30)}}>
+                        <TouchableOpacity style={{ top: Scale(4), right: Scale(15) }} testID={"btnGoAbout"} onPress={() => this.props.navigation.goBack()} style = {{width:"20%"}}>
                             <Entypo name="chevron-small-left" size={Scale(34)} color="#FFFFFF" />
                         </TouchableOpacity>
-                        <Text style={{ fontSize: Scale(24), fontWeight: "700", color: '#FCFFF5', right: Scale(15) }}>Edit Profile</Text>
+                        <View style = {{ width: "60%", alignItems: "center", alignContent: "center" }}>
+                        <Text style={{ fontSize: Scale(24), fontWeight: "700", color: '#FCFFF5' }}>Edit Profile</Text>
+                        </View>
+                        <View style={{ width: "20%"}}>
                         <Text></Text>
+                        </View>
                     </View>
             
                     {(this.state.isLoading ? <ActivityIndicator size={"small"} color='red' style={{ right: Scale(5), zIndex: 999 }} />
-                        : <Image source={this.renderRecEditImageProfile()} style={ [styles.profilePicImage,{ height: this.state.profileImage?.url ? Scale(75) :Scale(80), width: this.state.profileImage?.url ? Scale(75) :Scale(80)}]} />)}
-                    <TouchableOpacity onPress={() => this.edtiProfileImage()} style={{ zIndex: 999, height: Scale(30), width: Scale(30), alignSelf: 'center', backgroundColor: '#3E606F', marginLeft: Scale(47), marginTop: Scale(45), borderRadius: 50, justifyContent: 'center' }}>
+                        : <Image source={this.renderRecEditImageProfile()} style={ [styles.profilePicImage,{ height: this.state.profileImage ? Scale(75) :Scale(75), width: this.state.profileImage ? Scale(75) :Scale(75)}]} />)}
+                    <TouchableOpacity onPress={() => this.edtiProfileImage()} style={{ zIndex: 999, height: Scale(30), width: Scale(30), alignSelf: 'center', backgroundColor: '#3E606F', marginLeft: Scale(47), marginTop: Scale(20), borderRadius: 50, justifyContent: 'center' }}>
                         <Image source={IMG_CONST.editButtonImg} style={styles.editButton} />
                     </TouchableOpacity>
 
@@ -164,7 +168,7 @@ export default class EditProfile extends EditProfileController {
         // Merge Engine - render - Start
         return (
             <>
-                <SafeAreaView style={styles.SafeAreaView}>
+                <View style={styles.SafeAreaView}>
                     <ImageBackground source={IMG_CONST.backgroundImg} resizeMode="cover" style={styles.backgroundCss}>
                         <ScrollView>
                         <KeyboardAvoidingView keyboardVerticalOffset={helpers.getOS()=="ios"? 100.0:36.0} behavior="padding">
@@ -174,7 +178,7 @@ export default class EditProfile extends EditProfileController {
                         </KeyboardAvoidingView>
                     </ScrollView>
                     </ImageBackground>
-                </SafeAreaView>
+                </View>
             </>
         )
         // Customizable Area End
@@ -186,8 +190,14 @@ const styles = StyleSheet.create({
     SafeAreaView: { flex: 1 },
     backgroundCss: { flex: 1 },
     renderHeaderMain: { justifyContent: 'center' },
-    backgroundHeaderCss: { height: Scale(164), width: '100%' },
-    profilePicImage: { alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(90), borderRadius: Scale(50) },
+    backgroundHeaderCss: {  height: Scale(170),
+           width: "100%",
+           borderBottomLeftRadius: Scale(24),
+           borderBottomRightRadius: Scale(24),
+           justifyContent: "center",
+           paddingTop: Scale(40),
+           paddingBottom: Scale(24),},
+    profilePicImage: { alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(100), borderRadius: Scale(50) },
     iSailImage: { height: Scale(32), width: Scale(70), alignSelf: 'center', zIndex: 999, position: 'absolute', top: Scale(45) },
     contactInfo: {
         fontSize: Scale(36),

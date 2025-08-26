@@ -13,7 +13,7 @@ export default class JobDetails extends JobDetailsController {
     // Customizable Area Start
     renderHead = () => {
         return (
-            <SafeAreaView style={styles.safeareaview}>
+            <View style={styles.safeareaview}>
                 <ImageBackground source={IMG_CONST.image_head} style={styles.safeimage} >
                     <View style={styles.safeView}>
                         <TouchableOpacity testID='btnGoBack' onPress={() => this.props.navigation.goBack()} >
@@ -42,7 +42,7 @@ export default class JobDetails extends JobDetailsController {
                 }} />
                     :
                 <Image source={IMG_CONST.image_jobicon} style={styles.jobImage} />}
-            </SafeAreaView>
+            </View>
         )
     }
     /* istanbul ignore next */
@@ -232,11 +232,12 @@ const styles = StyleSheet.create({
         position:"relative"
     },
     safeimage: {
-        height: Scale(180),
+        height: Scale(190),
         width: "100%",
         borderBottomLeftRadius: Scale(20),
         borderBottomRightRadius: Scale(20),
         justifyContent: 'center',
+        paddingTop:Scale(20)
     },
     safeView: {
         flexDirection: 'row',
